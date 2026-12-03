@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/cheatsheet-md/main/schema/cheatsheet-md.schema.json",
+  "kicker": "Illustrative example",
+  "title": "First aid quick reference",
+  "subtitle": "A sample of how a two-sided card can look. Not medical advice: learn first aid from a certified course.",
+  "theme": "printsaver",
+  "paper": "pocket",
+  "orientation": "portrait",
+  "columns": 2,
+  "sides": 2,
+  "sections": [
+    {
+      "title": "First, always",
+      "items": [
+        { "term": "Danger", "text": "Is the place safe for you and for them? If not, do not go in." },
+        { "term": "Response", "text": "Tap the shoulders and ask loudly: can you hear me?" },
+        { "term": "Help", "text": "Call the local emergency number. Put the phone on speaker." },
+        { "term": "Airway", "text": "Is the mouth clear? Can they breathe?" },
+        { "warning": "If you are unsure, call for help. Calling early is never wrong.", "label": "Rule" }
+      ]
+    },
+    {
+      "title": "Bleeding",
+      "items": [
+        { "term": "Press", "text": "Press firmly on the wound with a clean cloth." },
+        { "term": "Hold", "text": "Keep pressing. Do not lift to look." },
+        { "term": "Add", "text": "If blood soaks through, add more cloth on top." },
+        { "term": "Raise", "text": "Raise the injured limb if you can, and keep the person still." }
+      ]
+    },
+    {
+      "title": "Burns",
+      "items": [
+        { "term": "Cool", "text": "Hold the burn under cool running water for 20 minutes." },
+        { "term": "Cover", "text": "Cover loosely with a clean, non-fluffy cover." },
+        { "warning": "Do not use ice, butter or creams. Do not burst blisters.", "label": "Never" }
+      ]
+    },
+    {
+      "title": "Choking",
+      "intro": "The person cannot speak, cough or breathe well.",
+      "items": [
+        { "term": "1", "text": "Encourage them to cough." },
+        { "term": "2", "text": "If that fails, give up to five back blows between the shoulder blades." },
+        { "term": "3", "text": "Then up to five firm inward and upward pushes under the ribs." },
+        { "term": "4", "text": "Repeat, and call for help. Start CPR if they become unresponsive." }
+      ]
+    },
+    {
+      "title": "Nosebleed",
+      "items": [
+        { "term": "Sit", "text": "Sit up and lean forward. Do not tip the head back." },
+        { "term": "Pinch", "text": "Pinch the soft part of the nose and breathe through the mouth." },
+        { "term": "Wait", "text": "Hold for ten minutes without letting go to check." },
+        { "tip": "If it lasts longer than about twenty minutes, get medical help." }
+      ]
+    },
+    {
+      "title": "Stings and bites",
+      "items": [
+        { "term": "Remove", "text": "Scrape out a visible sting with the edge of a card." },
+        { "term": "Clean", "text": "Wash the area with soap and water." },
+        { "term": "Cool", "text": "Hold a cold, wrapped pack on it to ease the swelling." },
+        { "warning": "Trouble breathing, a swollen face or a spreading rash is an emergency. Call for help.", "label": "Urgent" }
+      ]
+    },
+    {
+      "title": "Someone is unresponsive",
+      "items": [
+        { "term": "Check", "text": "Look and listen for normal breathing for no longer than ten seconds." },
+        { "term": "Breathing", "text": "Roll them onto their side, tilt the head back gently, and stay close." },
+        { "term": "Not breathing", "text": "Call for help, then push hard and fast in the centre of the chest." },
+        { "tip": "A first-aid course shows you the exact rhythm and depth. Practise on a doll, not a friend." }
+      ]
+    },
+    {
+      "title": "Sprains and strains",
+      "items": [
+        { "text": "Rest the joint. Cool it with a wrapped cold pack for short spells." },
+        { "text": "Wrap with a soft bandage that is snug, not tight." },
+        { "text": "Raise the joint above the heart when you sit." },
+        { "tip": "Pain that is severe, or a limb that looks bent the wrong way, needs a professional." }
+      ]
+    },
+    {
+      "title": "Faint",
+      "items": [
+        { "text": "Lay them flat and raise their legs." },
+        { "text": "Loosen tight clothes and give fresh air." },
+        { "text": "They should wake within a minute or two. If not, call for help." }
+      ]
+    },
+    {
+      "title": "Kit checklist",
+      "intro": "Check the box twice a year.",
+      "items": [
+        { "term": "Dressings", "text": "Assorted plasters, sterile pads, tape" },
+        { "term": "Bandages", "text": "Roller and triangular" },
+        { "term": "Tools", "text": "Scissors, tweezers, gloves" },
+        { "term": "Extras", "text": "Foil blanket, cold pack, wipes" },
+        { "term": "Numbers", "text": "Write the local emergency number on the box" }
+      ]
+    },
+    {
+      "title": "Handy numbers",
+      "items": [
+        {
+          "table": {
+            "head": ["Who", "Number"],
+            "rows": [
+              ["Emergency", "(write it here)"],
+              ["Doctor", "(write it here)"]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "footer": "Illustrative example only. Not medical advice.",
+  "lang": "en"
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isatimur.github.io/cheatsheet-md/sitemap.xml

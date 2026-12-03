@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "cheatsheet-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a short JSON file into a dense, beautiful one-page cheat sheet. Install via /plugin marketplace add isatimur/cheatsheet-md or npx skills add isatimur/cheatsheet-md.",
+  "plugins": [
+    {
+      "name": "cheatsheet-md",
+      "source": "./",
+      "description": "cheatsheet-md skill: notes → JSON → validate → theme previews → one print-ready cheat sheet.",
+      "homepage": "https://isatimur.github.io/cheatsheet-md/",
+      "license": "MIT",
+      "keywords": ["cheatsheet", "reference", "print", "pdf", "agent-skill"]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "cheatsheet-md",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into a dense, beautiful one-page cheat sheet. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "cheatsheet-md": "cli/cheatsheet-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cheatsheet",
+    "reference",
+    "print",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/cheatsheet-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/cheatsheet-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/cheatsheet-md/issues"
+  },
+  "license": "MIT"
+}

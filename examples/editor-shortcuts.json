@@ -1,0 +1,103 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/cheatsheet-md/main/schema/cheatsheet-md.schema.json",
+  "kicker": "Keyboard shortcuts",
+  "title": "Pilcrow editor",
+  "subtitle": "A made-up text editor, so the keys here are for show. Mac caps first, Windows and Linux below.",
+  "theme": "textbook",
+  "paper": "a4",
+  "orientation": "portrait",
+  "columns": 3,
+  "sections": [
+    {
+      "title": "Move around",
+      "items": [
+        { "keys": "Left", "text": "One character left" },
+        { "keys": "Alt+Left", "text": "One word left" },
+        { "keys": { "mac": "Cmd+Left", "win": "Home" }, "text": "Start of the line" },
+        { "keys": { "mac": "Cmd+Right", "win": "End" }, "text": "End of the line" },
+        { "keys": { "mac": "Cmd+Up", "win": "Ctrl+Home" }, "text": "Top of the file" },
+        { "keys": { "mac": "Cmd+Down", "win": "Ctrl+End" }, "text": "Bottom of the file" },
+        { "keys": "Mod+G", "text": "Go to line number" },
+        { "keys": "Ctrl+Tab", "text": "Next open tab" }
+      ]
+    },
+    {
+      "title": "Edit lines",
+      "items": [
+        { "keys": "Alt+Up", "text": "Move the line up" },
+        { "keys": "Alt+Down", "text": "Move the line down" },
+        { "keys": "Alt+Shift+Down", "text": "Copy the line below" },
+        { "keys": "Mod+Shift+K", "text": "Delete the line" },
+        { "keys": "Mod+Enter", "text": "Open a new line below" },
+        { "keys": "Mod+/", "text": "Comment or uncomment" },
+        { "keys": "Mod+]", "text": "Indent the lines" },
+        { "tip": "Select nothing, and these keys act on the line the cursor is in." }
+      ]
+    },
+    {
+      "title": "Select",
+      "items": [
+        { "keys": "Shift+Left", "text": "Grow the selection by a character" },
+        { "keys": "Alt+Shift+Left", "text": "Grow the selection by a word" },
+        { "keys": "Mod+L", "text": "Select the whole line" },
+        { "keys": "Mod+D", "text": "Select the next match of the word" },
+        { "keys": "Mod+A", "text": "Select all" },
+        { "keys": "Ctrl+Shift+Right", "text": "Expand to the enclosing block" }
+      ]
+    },
+    {
+      "title": "Find and replace",
+      "items": [
+        { "keys": "Mod+F", "text": "Find in this file" },
+        { "keys": "Mod+Shift+F", "text": "Find in every file" },
+        { "keys": { "mac": "Cmd+Alt+F", "win": "Ctrl+H" }, "text": "Replace in this file" },
+        { "keys": "Enter", "text": "Jump to the next match" },
+        { "keys": "Shift+Enter", "text": "Jump to the previous match" },
+        { "keys": "Alt+Enter", "text": "Select every match at once" },
+        { "term": ".*", "text": "Toggle the pattern mode in the find box" }
+      ]
+    },
+    {
+      "title": "Files and panels",
+      "items": [
+        { "keys": "Mod+P", "text": "Open a file by name" },
+        { "keys": "Mod+Shift+P", "text": "Open the command list" },
+        { "keys": "Mod+B", "text": "Show or hide the sidebar" },
+        { "keys": "Mod+Shift+T", "text": "Reopen the closed tab" },
+        { "keys": "Ctrl+`", "text": "Show or hide the terminal" }
+      ]
+    },
+    {
+      "title": "Many cursors",
+      "intro": "Edit several places in one go.",
+      "items": [
+        { "keys": { "mac": "Cmd+Click", "win": "Alt+Click" }, "text": "Add a cursor where you click" },
+        { "keys": { "mac": "Cmd+Alt+Down", "win": "Ctrl+Alt+Down" }, "text": "Add a cursor on the line below" },
+        { "keys": { "mac": "Cmd+Alt+Up", "win": "Ctrl+Alt+Up" }, "text": "Add a cursor on the line above" },
+        { "keys": "Esc", "text": "Back to one cursor" },
+        { "warning": "A paste with many cursors puts one line at each cursor. Count your lines first." }
+      ]
+    },
+    {
+      "title": "Chords",
+      "intro": "Press the first pair, let go, then the second.",
+      "items": [
+        { "keys": "Mod+K Mod+C", "text": "Comment the selection" },
+        { "keys": "Mod+K Mod+U", "text": "Remove the comment" },
+        { "keys": "Mod+K Mod+0", "text": "Fold every block" },
+        { "keys": "Mod+K Mod+J", "text": "Unfold every block" },
+        { "keys": "Mod+K Z", "text": "Zen mode: hide all panels" }
+      ]
+    },
+    {
+      "title": "Snippets you will type",
+      "items": [
+        { "code": "log<Tab>", "text": "Expands to a log line with the cursor inside." },
+        { "code": "for<Tab>\nfn<Tab>", "text": "A loop, then a function stub." },
+        { "table": { "head": ["Prefix", "You get"], "rows": [["`cls`", "A class stub"], ["`imp`", "An import line"], ["`todo`", "A dated TODO note"]] } }
+      ]
+    }
+  ],
+  "footer": "Made-up editor for a made-up card. Keys are illustrative.",
+  "lang": "en"
+}

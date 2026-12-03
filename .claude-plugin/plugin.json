@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "cheatsheet-md",
+  "displayName": "Cheatsheet",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into a dense, beautiful one-page cheat sheet. Balanced columns, key caps, five themes, one print-ready HTML file. Install: /plugin marketplace add isatimur/cheatsheet-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/cheatsheet-md/",
+  "repository": "https://github.com/isatimur/cheatsheet-md",
+  "license": "MIT",
+  "keywords": ["cheatsheet", "reference", "print", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

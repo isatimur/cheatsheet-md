@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>cheatsheet-md</title>
+  <rect width="64" height="64" rx="14" fill="#0f1b17"/>
+  <rect x="10" y="10" width="20" height="20" rx="5" fill="#f7e03c"/>
+  <path d="M37 15h17M37 22h12M10 40h44M10 48h30M10 56h38" stroke="#f3f7f4" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

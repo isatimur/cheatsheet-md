@@ -1,0 +1,98 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/cheatsheet-md/main/schema/cheatsheet-md.schema.json",
+  "kicker": "Version control",
+  "title": "Git basics",
+  "subtitle": "The commands you use every day, grouped by what you want to do.",
+  "theme": "terminal",
+  "paper": "a4",
+  "orientation": "landscape",
+  "columns": 4,
+  "sections": [
+    {
+      "title": "Start",
+      "items": [
+        { "term": "git init", "text": "Make a repository here" },
+        { "term": "git clone <url>", "text": "Copy a repository" },
+        { "term": "git config user.name", "text": "Set or read your name" },
+        { "term": "git status -sb", "text": "Short status with the branch" }
+      ]
+    },
+    {
+      "title": "Save work",
+      "items": [
+        { "term": "git add -p", "text": "Pick the changes to stage, piece by piece" },
+        { "term": "git add <file>", "text": "Stage one file" },
+        { "term": "git commit -m \"msg\"", "text": "Save the staged changes" },
+        { "term": "git commit --amend", "text": "Fix the last commit" },
+        { "tip": "One commit, one idea. A short message in the present tense reads best." }
+      ]
+    },
+    {
+      "title": "Look around",
+      "items": [
+        { "term": "git diff", "text": "What changed, not yet staged" },
+        { "term": "git diff --staged", "text": "What you are about to commit" },
+        { "term": "git log --oneline --graph", "text": "History as a small tree" },
+        { "term": "git blame <file>", "text": "Who changed each line, and when" },
+        { "term": "git show <commit>", "text": "One commit in full" }
+      ]
+    },
+    {
+      "title": "Branches",
+      "items": [
+        { "term": "git switch -c <name>", "text": "Make a branch and move to it" },
+        { "term": "git switch <name>", "text": "Move to a branch" },
+        { "term": "git branch -d <name>", "text": "Delete a merged branch" },
+        { "term": "git merge <name>", "text": "Bring a branch into this one" },
+        { "term": "git rebase <base>", "text": "Replay your commits on a new base" }
+      ]
+    },
+    {
+      "title": "Share",
+      "items": [
+        { "term": "git fetch", "text": "Get new commits, change nothing" },
+        { "term": "git pull --rebase", "text": "Fetch, then replay your work on top" },
+        { "term": "git push -u origin <name>", "text": "Publish a branch and track it" },
+        { "term": "git remote -v", "text": "List the remotes" },
+        { "warning": "Never force-push a shared branch. Use `--force-with-lease` on your own branch only." }
+      ]
+    },
+    {
+      "title": "Undo",
+      "items": [
+        { "term": "git restore <file>", "text": "Throw away edits to a file" },
+        { "term": "git restore --staged <file>", "text": "Unstage a file" },
+        { "term": "git revert <commit>", "text": "Undo a commit with a new commit" },
+        { "term": "git stash", "text": "Put changes aside for later" },
+        { "term": "git stash pop", "text": "Bring them back" }
+      ]
+    },
+    {
+      "title": "Reset, three ways",
+      "items": [
+        {
+          "table": {
+            "head": ["Mode", "Commit", "Index", "Files"],
+            "rows": [
+              ["`--soft`", "moves", "kept", "kept"],
+              ["`--mixed`", "moves", "reset", "kept"],
+              ["`--hard`", "moves", "reset", "reset"]
+            ]
+          },
+          "caption": "What `git reset <commit>` changes."
+        },
+        { "warning": "`--hard` deletes edits you have not committed. They cannot come back." }
+      ]
+    },
+    {
+      "title": "Fix a mistake",
+      "items": [
+        { "term": "git reflog", "text": "Every place HEAD has been, so you can go back" },
+        { "code": "git switch -c rescue <hash>", "text": "Save a lost commit on a new branch." },
+        { "code": "git cherry-pick <commit>", "text": "Copy one commit onto this branch." }
+      ]
+    }
+  ],
+  "footer": "git-scm.com has the full manual. Run git help <command> for any command here.",
+  "lang": "en"
+}

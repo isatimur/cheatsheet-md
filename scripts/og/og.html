@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cheatsheet social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;family=Instrument+Sans:wght@500&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background-color: #f3f7f4; color: #0f1b17; position: relative;
+    background-image: linear-gradient(#d9e4de 1px, transparent 1px), linear-gradient(90deg, #d9e4de 1px, transparent 1px);
+    background-size: 32px 32px;
+    font-family: "Instrument Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  .copy { position: absolute; left: 64px; top: 0; bottom: 0; width: 540px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .tag { font: 600 21px/1 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .tag b { background: #0f1b17; color: #f7e03c; padding: 7px 10px; font-weight: 600; }
+  h1 { font-family: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif; font-weight: 800; font-size: 92px; line-height: .92; letter-spacing: -.04em; }
+  h1 span { background: linear-gradient(transparent 56%, #f7e03c 56%, #f7e03c 90%, transparent 90%); padding: 0 .05em; margin: 0 -.05em; }
+  p { font-size: 29px; line-height: 1.25; color: #3c4f47; max-width: 500px; }
+  .tags { font: 600 18px/1 "IBM Plex Mono", ui-monospace, Menlo, monospace; display: flex; gap: 14px; }
+  .tags i { font-style: normal; border: 2px solid #0f1b17; background: #fff; padding: 9px 12px; border-radius: 8px; box-shadow: 4px 4px 0 #0f1b17; }
+  .sheet { position: absolute; background: #fff; border: 3px solid #0f1b17; border-radius: 6px; box-shadow: 10px 12px 0 rgba(15, 27, 23, .92); overflow: hidden; }
+  .sheet img { display: block; width: 100%; }
+  .git { width: 440px; right: -20px; top: 60px; transform: rotate(3deg); }
+  .editor { width: 236px; right: 340px; top: 120px; transform: rotate(-4deg); z-index: 2; }
+  .card { width: 150px; right: 40px; bottom: 44px; transform: rotate(6deg); z-index: 3; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #0f1b17; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="tag"><b>cheatsheet-md</b>agent skill</div>
+    <h1><span>Cheat</span>sheet</h1>
+    <p>Turn a short JSON file into a dense, beautiful one-page cheat sheet.</p>
+    <div class="tags"><i>5 themes</i><i>A4 · Letter · pocket</i></div>
+  </div>
+  <div class="sheet git"><img src="../../site/shots/ex-git-basics.jpg" alt=""></div>
+  <div class="sheet editor"><img src="../../site/shots/ex-editor-shortcuts.jpg" alt=""></div>
+  <div class="sheet card"><img src="../../site/shots/ex-espresso-brew-ratios.jpg" alt=""></div>
+  <div class="bar"></div>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet · Turn a short JSON file into a dense, beautiful one-page cheat sheet.</title>
+<meta name="description" content="Turn a short JSON file into a dense, beautiful one-page cheat sheet. An open-source agent skill and zero-dependency Node CLI. Balanced columns, key caps, five themes, print-ready.">
+<link rel="canonical" href="https://isatimur.github.io/cheatsheet-md/">
+<meta name="theme-color" content="#f3f7f4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cheatsheet">
+<meta property="og:description" content="Turn a short JSON file into a dense, beautiful one-page cheat sheet.">
+<meta property="og:url" content="https://isatimur.github.io/cheatsheet-md/">
+<meta property="og:image" content="https://isatimur.github.io/cheatsheet-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Cheatsheet: three printed cheat sheets fanned over graph paper, next to the line: a dense, beautiful one-page cheat sheet.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="cheatsheet-md home"><span class="cap" aria-hidden="true">⌘</span>cheatsheet-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/cheatsheet-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="tag"><b>JSON</b> in, one page out</p>
+        <h1>Turn a short JSON file into a dense, beautiful <span class="mark">one-page</span> cheat sheet.</h1>
+        <p class="lede">Tell your coding agent what the card is for. It writes a small JSON file. You get one HTML page: sections packed into even columns, text sized to fit, ready to print.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="#examples">See five sheets</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/cheatsheet-md render sheet.json</code></p>
+      </div>
+      <div class="fan">
+        <a class="f-git" href="examples/git-basics-terminal.html"><img src="shots/ex-git-basics.jpg" width="1684" height="1191" alt="A landscape A4 cheat sheet of git commands in the terminal theme: a dark shell window with eight panes of green and amber commands."></a>
+        <a class="f-editor" href="examples/editor-shortcuts-textbook.html"><img src="shots/ex-editor-shortcuts.jpg" width="1191" height="1684" alt="A portrait A4 sheet of text editor shortcuts in the textbook theme: navy headings, key caps for Mac above Windows, three even columns."></a>
+        <a class="f-card" href="examples/espresso-brew-ratios-blueprint.html"><img src="shots/ex-espresso-brew-ratios.jpg" width="576" height="864" alt="A pocket card of espresso ratios in the blueprint theme: white line work on blue, a ratio table and four boxed sections."></a>
+        <span class="note-pen n1">real output, not a mock-up</span>
+        <span class="note-pen n2">pocket card, 4 × 6 in</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag"><b>01</b> What you get</p>
+        <h2 id="what-title">Dense, but easy to scan.</h2>
+      </div>
+      <ul class="facts">
+        <li><b>Even columns.</b> Sections flow into two to four columns. The page measures each one and packs them so the columns end together.</li>
+        <li><b>One page, exactly.</b> The text grows or shrinks until it fits. If it cannot fit at a readable size, the page says so.</li>
+        <li><b>Real key caps.</b> Write <code>Cmd+Shift+P</code>. Get <span class="caps"><span class="cap">⌘</span><span class="cap">⇧</span><span class="cap">P</span></span> for Mac and <span class="caps"><span class="cap">Ctrl</span><span class="cap">Shift</span><span class="cap">P</span></span> for Windows.</li>
+        <li><b>Code, tables, notes.</b> Key and description rows, code blocks, small tables, tips and warnings.</li>
+        <li><b>Made for paper.</b> A4 or US Letter, portrait or landscape, a pocket card, one side or two.</li>
+        <li><b>Any script.</b> Arabic and Hebrew run right to left. All text is escaped. No dependencies.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag"><b>02</b> How it works</p>
+        <h2 id="how-title">Ask. Check. Print.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Ask your agent</h3>
+          <blockquote>“Make a one-page git cheat sheet, landscape. Commands I use every day.”</blockquote>
+          <p>The agent asks for what it lacks, then shows your sheet in three themes so you can pick.</p>
+        </li>
+        <li>
+          <h3>It writes a short file</h3>
+<pre><code>{ <span class="k">"title"</span>: <span class="s">"Git basics"</span>,
+  <span class="k">"paper"</span>: <span class="s">"a4"</span>, <span class="k">"orientation"</span>: <span class="s">"landscape"</span>,
+  <span class="k">"sections"</span>: [{
+    <span class="k">"title"</span>: <span class="s">"Save work"</span>,
+    <span class="k">"items"</span>: [
+      { <span class="k">"term"</span>: <span class="s">"git add -p"</span>,
+        <span class="k">"text"</span>: <span class="s">"Pick changes to stage"</span> },
+      { <span class="k">"warning"</span>: <span class="s">"One idea per commit."</span> }
+    ] }] }</code></pre>
+          <p>It checks the file and fixes every problem.</p>
+        </li>
+        <li>
+          <h3>You print one page</h3>
+<pre><code>npx github:isatimur/cheatsheet-md render git.json --out git.html</code></pre>
+          <p>Open the HTML file. Print with margins set to none. Or save it as a PDF.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag"><b>03</b> Five themes</p>
+        <h2 id="themes-title">Same words. Five voices.</h2>
+        <p class="section-lede">Each theme has its own type, layout and ink. Every image is real engine output for the same file. Open one to see the page itself.</p>
+      </div>
+      <div class="themes">
+        <figure>
+          <a href="examples/editor-shortcuts-terminal.html"><img src="shots/theme-terminal.jpg" width="1191" height="1684" loading="lazy" alt="Terminal theme: a dark shell window, green prompt title, amber commands, one pane per section."></a>
+          <figcaption><b>terminal</b>A dark shell window. Monospace, green and amber.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/editor-shortcuts-textbook.html"><img src="shots/theme-textbook.jpg" width="1191" height="1684" loading="lazy" alt="Textbook theme: white page, navy serif title with a double rule, numbered sections and hairlines."></a>
+          <figcaption><b>textbook</b>A clean study reference. Serif text, numbered sections.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/editor-shortcuts-blueprint.html"><img src="shots/theme-blueprint.jpg" width="1191" height="1684" loading="lazy" alt="Blueprint theme: white lines on blue, a fine grid, boxed sections with corner ticks."></a>
+          <figcaption><b>blueprint</b>A drafting sheet. White lines, fine grid, boxed sections.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/editor-shortcuts-pastel.html"><img src="shots/theme-pastel.jpg" width="1191" height="1684" loading="lazy" alt="Pastel theme: dotted paper, a hand-lettered title with a yellow highlighter stroke, a pastel card for each section."></a>
+          <figcaption><b>pastel</b>Study notes. A soft colour for every section.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/editor-shortcuts-printsaver.html"><img src="shots/theme-printsaver.jpg" width="1191" height="1684" loading="lazy" alt="Print-saver theme: black on white, no fills, ruled columns, outlined key caps."></a>
+          <figcaption><b>printsaver</b>High contrast. No fills, so it prints sharp and light on ink.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="paper-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag"><b>04</b> Paper</p>
+        <h2 id="paper-title">Sized for the page you have.</h2>
+      </div>
+      <div class="papers">
+        <div class="paper"><i class="a4p"></i>A4 portrait<span>3 columns</span></div>
+        <div class="paper"><i class="a4l"></i>A4 landscape<span>4 columns</span></div>
+        <div class="paper"><i class="lt"></i>US Letter<span>3 or 4 columns</span></div>
+        <div class="paper"><i class="pk"></i>Pocket, 4 × 6 in<span>2 or 3 columns</span></div>
+      </div>
+      <p class="note">Choose one side or two. A two-sided sheet splits your sections across front and back, and sizes both sides alike.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="band" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag"><b>05</b> Examples</p>
+        <h2 id="examples-title">Five sheets, all invented.</h2>
+        <p class="section-lede">No real products, no made-up numbers. Open any card to see the page and print it yourself.</p>
+      </div>
+      <div class="examples">
+        <article class="ex">
+          <div class="shot"><a href="examples/editor-shortcuts-textbook.html"><img src="shots/ex-editor-shortcuts.jpg" width="1191" height="1684" loading="lazy" alt="Pilcrow editor shortcuts, an A4 portrait sheet in the textbook theme."></a></div>
+          <div class="body">
+            <p class="meta">A4 portrait · textbook</p>
+            <h3>Editor shortcuts</h3>
+            <p>A made-up text editor. Mac caps above Windows caps, chords, and a snippet table.</p>
+            <a class="go" href="examples/editor-shortcuts-textbook.html">Open the page →</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="shot"><a href="examples/git-basics-terminal.html"><img src="shots/ex-git-basics.jpg" width="1684" height="1191" loading="lazy" alt="Git basics, an A4 landscape sheet in the terminal theme."></a></div>
+          <div class="body">
+            <p class="meta">A4 landscape · terminal</p>
+            <h3>Git basics</h3>
+            <p>Commands by task, a reset table, code blocks and a warning about force-push.</p>
+            <a class="go" href="examples/git-basics-terminal.html">Open the page →</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="shot"><a href="examples/spanish-verb-endings-pastel.html"><img src="shots/ex-spanish-verb-endings.jpg" width="1224" height="1584" loading="lazy" alt="Spanish verb endings, a US Letter sheet in the pastel theme."></a></div>
+          <div class="body">
+            <p class="meta">US Letter portrait · pastel</p>
+            <h3>Spanish verb endings</h3>
+            <p>Ending tables for three tenses, plus ser or estar, stem changes and tips.</p>
+            <a class="go" href="examples/spanish-verb-endings-pastel.html">Open the page →</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="shot"><a href="examples/espresso-brew-ratios-blueprint.html"><img src="shots/ex-espresso-brew-ratios.jpg" width="576" height="864" loading="lazy" alt="Espresso brew ratios, a pocket card in the blueprint theme."></a></div>
+          <div class="body">
+            <p class="meta">Pocket card · blueprint</p>
+            <h3>Espresso brew ratios</h3>
+            <p>Dose and yield, timing, and what taste tells you. Small enough for a shirt pocket.</p>
+            <a class="go" href="examples/espresso-brew-ratios-blueprint.html">Open the page →</a>
+          </div>
+        </article>
+        <article class="ex">
+          <div class="shot"><a href="examples/first-aid-quick-reference-printsaver.html"><img src="shots/ex-first-aid-quick-reference.jpg" width="576" height="864" loading="lazy" alt="First aid quick reference, the front of a two-sided pocket card in the print-saver theme."></a></div>
+          <div class="body">
+            <p class="meta">Pocket card, two-sided · print-saver</p>
+            <h3>First aid quick reference</h3>
+            <p>Front and back of one card. Illustrative only, and not medical advice.</p>
+            <a class="go" href="examples/first-aid-quick-reference-printsaver.html">Open the page →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag"><b>06</b> Install</p>
+        <h2 id="install-title">Pick one.</h2>
+      </div>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+<pre><code>/plugin marketplace add isatimur/cheatsheet-md
+/plugin install cheatsheet-md@cheatsheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+<pre><code>npx skills add isatimur/cheatsheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+<pre><code>npx github:isatimur/cheatsheet-md render sheet.json --out sheet.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. PDF export needs Playwright and is optional.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="wordmark" href="./"><span class="cap" aria-hidden="true">⌘</span>cheatsheet-md</a>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/cheatsheet-md">Source on GitHub</a>.</p>
+    <p class="more"><b>More agent skills</b> <a href="https://github.com/isatimur/presentation-md">presentation-md</a> <a href="https://github.com/isatimur/menu-md">menu-md</a> <a href="https://github.com/isatimur/invoice-md">invoice-md</a> <a href="https://github.com/isatimur/certificate-md">certificate-md</a></p>
+  </div>
+</footer>
+</body>
+</html>

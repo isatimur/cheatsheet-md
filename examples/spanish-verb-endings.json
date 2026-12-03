@@ -1,0 +1,111 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/cheatsheet-md/main/schema/cheatsheet-md.schema.json",
+  "kicker": "Spanish · Level A1 to A2",
+  "title": "Verb endings",
+  "subtitle": "Take off -ar, -er or -ir. Add the ending that matches who is doing the action.",
+  "theme": "pastel",
+  "paper": "letter",
+  "orientation": "portrait",
+  "columns": 3,
+  "sections": [
+    {
+      "title": "Present tense",
+      "intro": "Stem + ending. Example verbs: hablar, comer, vivir.",
+      "items": [
+        {
+          "table": {
+            "head": ["Who", "-ar", "-er", "-ir"],
+            "rows": [
+              ["yo", "-o", "-o", "-o"],
+              ["tú", "-as", "-es", "-es"],
+              ["él, ella, usted", "-a", "-e", "-e"],
+              ["nosotros", "-amos", "-emos", "-imos"],
+              ["vosotros", "-áis", "-éis", "-ís"],
+              ["ellos, ustedes", "-an", "-en", "-en"]
+            ]
+          }
+        },
+        { "tip": "Only the **nosotros** and **vosotros** forms of -ir differ from -er. Learn those two first." }
+      ]
+    },
+    {
+      "title": "Past, finished (pretérito)",
+      "items": [
+        {
+          "table": {
+            "head": ["Who", "-ar", "-er / -ir"],
+            "rows": [
+              ["yo", "-é", "-í"],
+              ["tú", "-aste", "-iste"],
+              ["él, ella", "-ó", "-ió"],
+              ["nosotros", "-amos", "-imos"],
+              ["ellos", "-aron", "-ieron"]
+            ]
+          }
+        },
+        { "term": "hablé", "text": "I spoke" },
+        { "term": "comió", "text": "she ate" },
+        { "term": "vivieron", "text": "they lived" }
+      ]
+    },
+    {
+      "title": "Past, ongoing (imperfecto)",
+      "items": [
+        { "term": "-aba", "text": "-ar verbs: hablaba, I used to speak" },
+        { "term": "-ía", "text": "-er and -ir verbs: comía, I used to eat" },
+        { "tip": "Use it for habits and scenes: **Cuando era niña, vivía aquí.**", "label": "When" },
+        { "text": "Only three verbs are irregular here: `ser`, `ir` and `ver`." }
+      ]
+    },
+    {
+      "title": "Future",
+      "intro": "Take the whole verb. Add the ending.",
+      "items": [
+        { "term": "-é  -ás  -á", "text": "yo, tú, él" },
+        { "term": "-emos  -éis  -án", "text": "nosotros, vosotros, ellos" },
+        { "term": "hablaré", "text": "I will speak" },
+        { "term": "viviremos", "text": "we will live" }
+      ]
+    },
+    {
+      "title": "Ser or estar?",
+      "items": [
+        { "term": "ser", "text": "what something **is**: identity, job, origin, time" },
+        { "term": "estar", "text": "how or where something **is**: mood, place, a state that changes" },
+        { "term": "Es alto.", "text": "He is tall." },
+        { "term": "Está cansado.", "text": "He is tired." }
+      ]
+    },
+    {
+      "title": "Irregular, present",
+      "items": [
+        { "term": "ir", "text": "voy, vas, va, vamos, vais, van" },
+        { "term": "tener", "text": "tengo, tienes, tiene, tenemos, tenéis, tienen" },
+        { "term": "hacer", "text": "hago, haces, hace, hacemos, hacéis, hacen" },
+        { "term": "ser", "text": "soy, eres, es, somos, sois, son" },
+        { "term": "estar", "text": "estoy, estás, está, estamos, estáis, están" }
+      ]
+    },
+    {
+      "title": "Stem changes",
+      "intro": "The vowel changes in every form except nosotros and vosotros.",
+      "items": [
+        { "term": "e → ie", "text": "querer: quiero, queremos" },
+        { "term": "o → ue", "text": "poder: puedo, podemos" },
+        { "term": "e → i", "text": "pedir: pido, pedimos" },
+        { "warning": "Do not change the stem in the **nosotros** form. It is `queremos`, never `quieremos`.", "label": "Watch" }
+      ]
+    },
+    {
+      "title": "Commands (tú)",
+      "items": [
+        { "term": "habla", "text": "speak (like the él form)" },
+        { "term": "come", "text": "eat" },
+        { "term": "no hables", "text": "do not speak (the other vowel)" },
+        { "term": "no comas", "text": "do not eat" }
+      ]
+    }
+  ],
+  "footer": "Check a verb in a dictionary when in doubt. A study aid, not a full grammar.",
+  "lang": "en"
+}

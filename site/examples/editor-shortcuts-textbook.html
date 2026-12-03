@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilcrow editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d9d6;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 16px 64px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;padding:var(--pad);
+  font-size:calc(var(--pt) * 1pt * var(--scale, 1) * var(--tf, 1));line-height:1.36;color:var(--ink);background:var(--paper);font-family:var(--font-body);
+  overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);--sgap:.85em;--cgap:1em}
+.sh-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:1.2em;margin-bottom:1em}
+.sh-id{min-width:0}
+.sh-kicker{font-size:.8em;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.35em}
+.sh-title{font-family:var(--font-head);font-size:2.3em;line-height:1.02}
+.sh-sub{font-size:1em;margin-top:.4em;color:var(--muted);max-width:46em}
+.sh-legend{flex:none;display:flex;flex-direction:column;gap:.3em;align-items:flex-start;font-size:.8em;color:var(--muted)}
+.sh-legend .lg{display:flex;gap:.4em;align-items:center;white-space:nowrap}
+.sh-head.compact{align-items:baseline}
+.sh-head.compact .sh-title{font-size:1.35em}
+.sh-grid{flex:1 1 auto;min-height:0;column-count:var(--cols);column-gap:var(--cgap)}
+.sh-grid.laid{display:flex;column-count:auto;gap:var(--cgap)}
+.sh-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--sgap)}
+.sec{flex:none;break-inside:avoid;margin-bottom:var(--sgap);min-width:0}
+.laid .sec{margin-bottom:0}
+.sec-title{font-family:var(--font-head);font-size:1.12em;line-height:1.15;display:flex;gap:.5em;align-items:baseline}
+.sec-intro{font-size:.9em;color:var(--muted);margin-top:.25em}
+.sec-body{display:grid;grid-template-columns:fit-content(50%) minmax(0,1fr);column-gap:.75em;row-gap:.34em;align-items:baseline;margin-top:.55em}
+.row{display:contents}
+.row.stack,.row.para,.row.codeblk,.row.tbl{display:block;grid-column:1/-1}
+.row.note{display:flex;grid-column:1/-1}
+.row.kr .cell{align-self:center}
+.cell.k{justify-self:start;min-width:0}
+.cell.t{min-width:0}
+.row.stack .t{margin-top:.1em;padding-inline-start:.9em}
+code.term{font-family:var(--font-mono);font-size:.94em;font-weight:500;overflow-wrap:anywhere}
+.t code,.para code,.note code,.tbl code{font-family:var(--font-mono);font-size:.92em}
+.ks{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.22em}
+.kg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.16em .5em;direction:ltr}
+.step{display:inline-flex;gap:.17em;align-items:center}
+kbd.k{display:inline-block;min-width:1.5em;padding:.06em .36em .1em;text-align:center;line-height:1.22;font-family:var(--font-key);font-size:.9em;font-weight:600;
+  border-radius:.3em;border:.07em solid var(--key-bd);border-bottom-width:.17em;background:var(--key-bg);color:var(--key-ink);white-space:nowrap}
+kbd.k.w{min-width:0;font-size:.84em;padding:.1em .38em .12em}
+kbd.k.g{font-size:1.08em;line-height:1.1}
+.codeblk .code{white-space:pre-wrap;font-family:var(--font-mono);font-size:.92em;line-height:1.42;padding:.5em .65em;overflow-wrap:anywhere}
+.codeblk .cap{font-size:.88em;color:var(--muted);margin-top:.25em}
+.tbl table{width:100%;border-collapse:collapse;font-size:.94em}
+.tbl th,.tbl td{padding:.22em .4em;text-align:start;vertical-align:baseline;overflow-wrap:break-word}
+.nw{white-space:nowrap}
+.tbl caption{caption-side:bottom;text-align:start;font-size:.88em;color:var(--muted);padding-top:.3em}
+.note{display:flex;gap:.55em;align-items:baseline;padding:.45em .65em}
+.note .lbl{flex:none;font-size:.78em;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.note .msg{min-width:0}
+.para{color:var(--ink)}
+.sh-foot{flex:none;display:flex;justify-content:space-between;gap:1em;margin-top:.9em;padding-top:.5em;font-size:.8em;color:var(--muted)}
+.sh-foot .pg{flex:none;font-variant-numeric:tabular-nums}
+.pv{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pv-sheets{display:flex;gap:18px;align-items:flex-start}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#25282c}
+.pv figcaption span{color:#5d6168;font-weight:400}
+.fit-report{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9;max-width:min(560px,92vw);background:#7a1111;color:#fff;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.fit-report[hidden]{display:none}
+@media print{
+  html,body{width:var(--page-w);margin:0}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .fit-report{display:none}
+}
+
+.theme-textbook{--paper:#ffffff;--ink:#1b2333;--muted:#586377;--accent:#17376a;--red:#a3262a;--rule:#ccd3df;--key-bg:#f3f5f9;--key-ink:#1b2333;--key-bd:#a9b3c6;
+  --font-body:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman","Noto Naskh Arabic","Noto Serif JP",serif;--font-head:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;--font-mono:"Source Code Pro","SF Mono",Menlo,Consolas,monospace;--font-key:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif,"Noto Sans Symbols 2","Apple Symbols","Segoe UI Symbol";line-height:1.38}
+.theme-textbook .sh-head{border-bottom:.2em double var(--accent);padding-bottom:.6em;margin-bottom:1.1em}
+.theme-textbook .sh-kicker{font-family:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:700;color:var(--accent);letter-spacing:.2em}
+.theme-textbook .sh-title{font-family:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman","Noto Naskh Arabic","Noto Serif JP",serif;font-weight:700;font-size:2.55em;letter-spacing:-.015em;color:var(--accent)}
+.theme-textbook .sh-sub{font-style:italic;color:var(--muted)}
+.theme-textbook .sh-legend{font-family:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif}
+.theme-textbook .sec-title{font-family:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:700;font-size:.92em;text-transform:uppercase;letter-spacing:.11em;color:var(--accent);border-bottom:.09em solid var(--accent);padding-bottom:.3em;align-items:center}
+.theme-textbook .sec-no{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;font-size:.78em;letter-spacing:0}
+.theme-textbook .sec-intro{font-style:italic}
+.theme-textbook .sec-body{column-gap:0;row-gap:0;margin-top:.3em}
+.theme-textbook .cell{padding:.24em 0;border-bottom:.05em solid var(--rule)}
+.theme-textbook .cell.k{padding-inline-end:.85em}
+.theme-textbook .row.stack,.theme-textbook .row.para{padding:.24em 0;border-bottom:.05em solid var(--rule)}
+.theme-textbook .row.stack .cell{padding:0;border-bottom:0}
+.theme-textbook code.term{color:var(--accent);font-weight:600}
+.theme-textbook .t code,.theme-textbook .para code,.theme-textbook .note code{color:#0b4f6c;background:#eaf1f8;padding:0 .25em;border-radius:.2em}
+.theme-textbook kbd.k{box-shadow:0 .06em 0 #cfd6e3}
+.theme-textbook .kg.win kbd.k{background:#fff}
+.theme-textbook .codeblk{margin:.3em 0}
+.theme-textbook .codeblk .code{background:#f2f5fa;border:.06em solid #d3dae6;border-radius:.25em;color:#14213a}
+.theme-textbook .tbl{margin:.35em 0}
+.theme-textbook .tbl th{font-family:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:700;color:var(--accent);border-bottom:.1em solid var(--accent)}
+.theme-textbook .tbl td{border-bottom:.05em solid var(--rule)}
+.theme-textbook .tbl tbody tr:nth-child(even) td{background:#f7f9fc}
+.theme-textbook .tbl td:first-child{font-weight:600}
+.theme-textbook .note{margin:.35em 0;font-size:.97em;border-radius:0 .3em .3em 0}
+.theme-textbook .note .lbl{font-family:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif}
+.theme-textbook .note.tip{background:#edf3fb;border-inline-start:.24em solid var(--accent)}
+.theme-textbook .note.tip .lbl{color:var(--accent)}
+.theme-textbook .note.warn{background:#fceeee;border-inline-start:.24em solid var(--red)}
+.theme-textbook .note.warn .lbl{color:var(--red)}
+.theme-textbook .sh-foot{font-family:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;border-top:.06em solid var(--rule)}
+
+</style>
+</head>
+<body>
+<div class="fit-report" role="status" hidden></div>
+<article class="sheet theme-textbook" data-side="1" data-cols="3" data-pt="8.772" data-floor="0.7524" style="--w:210mm;--h:297mm;--pad:10mm;--pt:8.6;--tf:1.02;--cols:3">
+<header class="sh-head"><div class="sh-id"><p class="sh-kicker" dir="auto">Keyboard shortcuts</p><h1 class="sh-title" dir="auto">Pilcrow editor</h1><p class="sh-sub" dir="auto">A made-up text editor, so the keys here are for show. Mac caps first, Windows and Linux below.</p></div><div class="sh-legend" aria-hidden="true"><span class="lg"><kbd class="k">⌘</kbd> Mac</span><span class="lg"><kbd class="k w">Ctrl</kbd> Windows and Linux</span></div></header>
+<div class="sh-grid">
+<section class="sec" data-c="0">
+<h2 class="sec-title"><span class="sec-no">01</span><span class="sec-name" dir="auto">Move around</span></h2>
+<div class="sec-body"><div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">←</kbd></span></span></span></div><div class="cell t" dir="auto">One character left</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌥</kbd><kbd class="k g">←</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Alt</kbd><kbd class="k g">←</kbd></span></span></span></div><div class="cell t" dir="auto">One word left</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">←</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Home</kbd></span></span></span></div><div class="cell t" dir="auto">Start of the line</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">→</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">End</kbd></span></span></span></div><div class="cell t" dir="auto">End of the line</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">↑</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Home</kbd></span></span></span></div><div class="cell t" dir="auto">Top of the file</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">↓</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">End</kbd></span></span></span></div><div class="cell t" dir="auto">Bottom of the file</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">G</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">G</kbd></span></span></span></div><div class="cell t" dir="auto">Go to line number</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌃</kbd><kbd class="k g">⇥</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Tab</kbd></span></span></span></div><div class="cell t" dir="auto">Next open tab</div></div></div>
+</section>
+<section class="sec" data-c="1">
+<h2 class="sec-title"><span class="sec-no">02</span><span class="sec-name" dir="auto">Edit lines</span></h2>
+<div class="sec-body"><div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌥</kbd><kbd class="k g">↑</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Alt</kbd><kbd class="k g">↑</kbd></span></span></span></div><div class="cell t" dir="auto">Move the line up</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌥</kbd><kbd class="k g">↓</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Alt</kbd><kbd class="k g">↓</kbd></span></span></span></div><div class="cell t" dir="auto">Move the line down</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌥</kbd><kbd class="k g">⇧</kbd><kbd class="k g">↓</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Alt</kbd><kbd class="k w">Shift</kbd><kbd class="k g">↓</kbd></span></span></span></div><div class="cell t" dir="auto">Copy the line below</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">⇧</kbd><kbd class="k">K</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Shift</kbd><kbd class="k">K</kbd></span></span></span></div><div class="cell t" dir="auto">Delete the line</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">↩</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Enter</kbd></span></span></span></div><div class="cell t" dir="auto">Open a new line below</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">/</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">/</kbd></span></span></span></div><div class="cell t" dir="auto">Comment or uncomment</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">]</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">]</kbd></span></span></span></div><div class="cell t" dir="auto">Indent the lines</div></div>
+<div class="row note tip"><span class="lbl" dir="auto">Tip</span><span class="msg" dir="auto">Select nothing, and these keys act on the line the cursor is in.</span></div></div>
+</section>
+<section class="sec" data-c="2">
+<h2 class="sec-title"><span class="sec-no">03</span><span class="sec-name" dir="auto">Select</span></h2>
+<div class="sec-body"><div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⇧</kbd><kbd class="k g">←</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Shift</kbd><kbd class="k g">←</kbd></span></span></span></div><div class="cell t" dir="auto">Grow the selection by a character</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌥</kbd><kbd class="k g">⇧</kbd><kbd class="k g">←</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Alt</kbd><kbd class="k w">Shift</kbd><kbd class="k g">←</kbd></span></span></span></div><div class="cell t" dir="auto">Grow the selection by a word</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">L</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">L</kbd></span></span></span></div><div class="cell t" dir="auto">Select the whole line</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">D</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">D</kbd></span></span></span></div><div class="cell t" dir="auto">Select the next match of the word</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">A</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">A</kbd></span></span></span></div><div class="cell t" dir="auto">Select all</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌃</kbd><kbd class="k g">⇧</kbd><kbd class="k g">→</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Shift</kbd><kbd class="k g">→</kbd></span></span></span></div><div class="cell t" dir="auto">Expand to the enclosing block</div></div></div>
+</section>
+<section class="sec" data-c="3">
+<h2 class="sec-title"><span class="sec-no">04</span><span class="sec-name" dir="auto">Find and replace</span></h2>
+<div class="sec-body"><div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">F</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">F</kbd></span></span></span></div><div class="cell t" dir="auto">Find in this file</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">⇧</kbd><kbd class="k">F</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Shift</kbd><kbd class="k">F</kbd></span></span></span></div><div class="cell t" dir="auto">Find in every file</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">⌥</kbd><kbd class="k">F</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">H</kbd></span></span></span></div><div class="cell t" dir="auto">Replace in this file</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">↩</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Enter</kbd></span></span></span></div><div class="cell t" dir="auto">Jump to the next match</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⇧</kbd><kbd class="k g">↩</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Shift</kbd><kbd class="k w">Enter</kbd></span></span></span></div><div class="cell t" dir="auto">Jump to the previous match</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌥</kbd><kbd class="k g">↩</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Alt</kbd><kbd class="k w">Enter</kbd></span></span></span></div><div class="cell t" dir="auto">Select every match at once</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">.*</code></div><div class="cell t" dir="auto">Toggle the pattern mode in the find box</div></div></div>
+</section>
+<section class="sec" data-c="4">
+<h2 class="sec-title"><span class="sec-no">05</span><span class="sec-name" dir="auto">Files and panels</span></h2>
+<div class="sec-body"><div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">P</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">P</kbd></span></span></span></div><div class="cell t" dir="auto">Open a file by name</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">⇧</kbd><kbd class="k">P</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Shift</kbd><kbd class="k">P</kbd></span></span></span></div><div class="cell t" dir="auto">Open the command list</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">B</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">B</kbd></span></span></span></div><div class="cell t" dir="auto">Show or hide the sidebar</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">⇧</kbd><kbd class="k">T</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Shift</kbd><kbd class="k">T</kbd></span></span></span></div><div class="cell t" dir="auto">Reopen the closed tab</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌃</kbd><kbd class="k">`</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">`</kbd></span></span></span></div><div class="cell t" dir="auto">Show or hide the terminal</div></div></div>
+</section>
+<section class="sec" data-c="5">
+<h2 class="sec-title"><span class="sec-no">06</span><span class="sec-name" dir="auto">Many cursors</span></h2><p class="sec-intro" dir="auto">Edit several places in one go.</p>
+<div class="sec-body"><div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k w">Click</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Alt</kbd><kbd class="k w">Click</kbd></span></span></span></div><div class="cell t" dir="auto">Add a cursor where you click</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">⌥</kbd><kbd class="k g">↓</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Alt</kbd><kbd class="k g">↓</kbd></span></span></span></div><div class="cell t" dir="auto">Add a cursor on the line below</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k g">⌥</kbd><kbd class="k g">↑</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k w">Alt</kbd><kbd class="k g">↑</kbd></span></span></span></div><div class="cell t" dir="auto">Add a cursor on the line above</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⎋</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Esc</kbd></span></span></span></div><div class="cell t" dir="auto">Back to one cursor</div></div>
+<div class="row note warn"><span class="lbl" dir="auto">Warning</span><span class="msg" dir="auto">A paste with many cursors puts one line at each cursor. Count your lines first.</span></div></div>
+</section>
+<section class="sec" data-c="0">
+<h2 class="sec-title"><span class="sec-no">07</span><span class="sec-name" dir="auto">Chords</span></h2><p class="sec-intro" dir="auto">Press the first pair, let go, then the second.</p>
+<div class="sec-body"><div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">C</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">C</kbd></span></span></span></div><div class="cell t" dir="auto">Comment the selection</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">U</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">U</kbd></span></span></span></div><div class="cell t" dir="auto">Remove the comment</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">0</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">0</kbd></span></span></span></div><div class="cell t" dir="auto">Fold every block</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">J</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">J</kbd></span></span></span></div><div class="cell t" dir="auto">Unfold every block</div></div>
+<div class="row kr"><div class="cell k"><span class="ks"><span class="kg mac" dir="ltr"><span class="step"><kbd class="k g">⌘</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k">Z</kbd></span></span><span class="kg win" dir="ltr"><span class="step"><kbd class="k w">Ctrl</kbd><kbd class="k">K</kbd></span><span class="step"><kbd class="k">Z</kbd></span></span></span></div><div class="cell t" dir="auto">Zen mode: hide all panels</div></div></div>
+</section>
+<section class="sec" data-c="1">
+<h2 class="sec-title"><span class="sec-no">08</span><span class="sec-name" dir="auto">Snippets you will type</span></h2>
+<div class="sec-body"><div class="row codeblk"><pre class="code" dir="ltr"><code>log&lt;Tab&gt;</code></pre><p class="cap" dir="auto">Expands to a log line with the cursor inside.</p></div>
+<div class="row codeblk"><pre class="code" dir="ltr"><code>for&lt;Tab&gt;
+fn&lt;Tab&gt;</code></pre><p class="cap" dir="auto">A loop, then a function stub.</p></div>
+<div class="row tbl"><table><thead><tr><th dir="auto" class="nw">Prefix</th><th dir="auto" class="nw">You get</th></tr></thead><tbody><tr><td dir="auto" class="nw"><code>cls</code></td><td dir="auto">A class stub</td></tr><tr><td dir="auto" class="nw"><code>imp</code></td><td dir="auto">An import line</td></tr><tr><td dir="auto" class="nw"><code>todo</code></td><td dir="auto">A dated TODO note</td></tr></tbody></table></div></div>
+</section>
+</div>
+<footer class="sh-foot"><span dir="auto">Made-up editor for a made-up card. Keys are illustrative.</span></footer>
+</article>
+<script>(function(){
+var MAX=1.3;
+function q(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function sum(a){return a.reduce(function(x,y){return x+y;},0);}
+function size(g,h,gap){return sum(g.map(function(i){return h[i];}))+gap*Math.max(0,g.length-1);}
+function packed(h,n,gap,H){
+  var m=h.length;
+  function pack(cap){var g=[[]],cur=0;
+    for(var i=0;i<m;i++){var last=g[g.length-1];var add=(last.length?gap:0)+h[i];
+      if(last.length&&g.length<n&&(cur+add>cap||m-i<=n-g.length)){g.push([]);cur=0;add=h[i];last=g[g.length-1];}
+      last.push(i);cur+=add;}
+    return g;}
+  var lo=Math.max.apply(null,h),hi=sum(h)+gap*m;
+  for(var t=0;t<30;t++){var mid=(lo+hi)/2;var g=pack(mid);var over=false;
+    for(var k=0;k<g.length;k++){if(size(g[k],h,gap)>mid+0.01)over=true;}
+    if(over)lo=mid;else hi=mid;}
+  var a=pack(hi);
+  var ch=[],b=[];for(var c=0;c<n;c++){ch.push(0);b.push([]);}
+  for(var j=0;j<m;j++){var s=0;for(var c2=1;c2<n;c2++){if(ch[c2]<ch[s])s=c2;}ch[s]+=(b[s].length?gap:0)+h[j];b[s].push(j);}
+  var d=balanced(h,n,gap,Math.max(hi+0.5,Math.min(hi*1.04,H)));
+  if(d)a=d;
+  var order=h.map(function(_,i){return i;}).sort(function(x,y){return h[y]-h[x]||x-y;});
+  var lh=[],c3=[];for(var c3i=0;c3i<n;c3i++){lh.push(0);c3.push([]);}
+  order.forEach(function(j3){var s3=0;for(var q3=1;q3<n;q3++){if(lh[q3]<lh[s3])s3=q3;}lh[s3]+=(c3[s3].length?gap:0)+h[j3];c3[s3].push(j3);});
+  c3.forEach(function(g){g.sort(function(x,y){return x-y;});});
+  function worst(g){return Math.max.apply(null,g.map(function(x){return size(x,h,gap);}));}
+  var cands=[a,b,c3],mx=cands.map(worst),best=Math.min.apply(null,mx),pick=a,low=1e30;
+  if(mx[0]<=best*1.08)return a;
+  cands.forEach(function(g,i){
+    if(mx[i]>best*1.03)return;
+    var rag=sum(g.map(function(x){var d=mx[i]-size(x,h,gap);return d*d;}));
+    if(rag<low){low=rag;pick=g;}
+  });
+  return pick;
+}
+function balanced(h,n,gap,cap){
+  var m=h.length,k=Math.min(n,m),INF=1e18,pre=[0],i,j,s;
+  for(i=0;i<m;i++)pre.push(pre[i]+h[i]);
+  function sz(a,b){return pre[b]-pre[a]+gap*(b-a-1);}
+  var dp=[],from=[];
+  for(j=0;j<=k;j++){dp.push([]);from.push([]);for(i=0;i<=m;i++){dp[j].push(INF);from[j].push(-1);}}
+  dp[0][0]=0;
+  for(j=1;j<=k;j++)for(i=j;i<=m;i++)for(s=j-1;s<i;s++){
+    if(dp[j-1][s]>=INF)continue;
+    var w=sz(s,i);if(w>cap)continue;
+    var v=dp[j-1][s]+w*w;if(v<dp[j][i]){dp[j][i]=v;from[j][i]=s;}
+  }
+  if(dp[k][m]>=INF)return null;
+  var g=[],e=m;
+  for(j=k;j>=1;j--){var st=from[j][e],grp=[];for(var x=st;x<e;x++)grp.push(x);g.unshift(grp);e=st;}
+  return g;
+}
+function place(sh,scale){
+  sh.style.setProperty('--scale',String(scale));
+  var grid=sh.querySelector('.sh-grid');
+  if(!sh._s)sh._s=q('.sec',sh);
+  var all=sh._s;
+  var n=Math.max(1,Math.min(+sh.getAttribute('data-cols')||1,all.length));
+  grid.classList.add('laid');
+  while(grid.firstChild)grid.removeChild(grid.firstChild);
+  var cols=[];for(var i=0;i<n;i++){var c=document.createElement('div');c.className='sh-col';grid.appendChild(c);cols.push(c);}
+  all.forEach(function(s){cols[0].appendChild(s);});
+  var gap=parseFloat(getComputedStyle(cols[0]).rowGap)||0;
+  var h=all.map(function(s){return s.getBoundingClientRect().height;});
+  var H=grid.clientHeight,ok=true;
+  var groups=packed(h,n,gap,H);
+  groups.forEach(function(g,gi){g.forEach(function(k){cols[gi].appendChild(all[k]);});});
+  cols.forEach(function(c){if(c.scrollHeight>H+1)ok=false;});
+  sh._cols=cols;
+  return ok;
+}
+function solve(sh){
+  var f=+sh.getAttribute('data-floor');
+  if(place(sh,MAX))return {s:MAX,ok:true};
+  if(!place(sh,f))return {s:f,ok:false};
+  var lo=f,hi=MAX;
+  for(var i=0;i<10;i++){var m=(lo+hi)/2;if(place(sh,m))lo=m;else hi=m;}
+  return {s:lo,ok:true};
+}
+function relax(sh){
+  var H=sh.querySelector('.sh-grid').clientHeight;
+  sh._cols.forEach(function(c){
+    var a=c.firstElementChild,z=c.lastElementChild;
+    if(!a){return;}
+    var used=z.getBoundingClientRect().bottom-a.getBoundingClientRect().top;
+    var gaps=Math.max(1,c.children.length-1),em=parseFloat(getComputedStyle(c).fontSize);
+    c.style.justifyContent=((H-used)/gaps<=em*1.6)?'space-between':'flex-start';
+  });
+}
+function fit(){
+  var sheets=q('.sheet');
+  var res=sheets.map(solve);
+  var f=+sheets[0].getAttribute('data-floor');
+  var s=Math.max(f,Math.floor(Math.min.apply(null,res.map(function(r){return r.s;}))*1000)/1000);
+  function settle(){return sheets.map(function(sh){return place(sh,s);}).every(Boolean);}
+  var ok=settle();
+  while(!ok&&s>f){s=Math.max(f,Math.floor((s-0.012)*1000)/1000);ok=settle();}
+  sheets.forEach(relax);
+  var pt=0;
+  sheets.forEach(function(sh){pt=+sh.getAttribute('data-pt')*s;sh.setAttribute('data-scale',String(s));sh.setAttribute('data-size',pt.toFixed(2));});
+  document.documentElement.setAttribute('data-fit',ok?'ok':'overflow');
+  var rep=document.querySelector('.fit-report');
+  if(rep){if(ok){rep.hidden=true;}else{rep.textContent='This sheet does not fit at its smallest readable size ('+pt.toFixed(1)+' pt). Cut some rows, add a column, use "sides": 2 or pick a larger paper.';rep.hidden=false;}}
+}
+fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+addEventListener('load',fit);addEventListener('beforeprint',fit);
+})();</script>
+</body>
+</html>

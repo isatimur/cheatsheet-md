@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verb endings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Nunito:wght@500;600;700;800&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+<style>
+@page{size:215.9mm 279.4mm;margin:0}
+:root{--page-w:215.9mm;--page-h:279.4mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d9d6;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 16px 64px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;padding:var(--pad);
+  font-size:calc(var(--pt) * 1pt * var(--scale, 1) * var(--tf, 1));line-height:1.36;color:var(--ink);background:var(--paper);font-family:var(--font-body);
+  overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);--sgap:.85em;--cgap:1em}
+.sh-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:1.2em;margin-bottom:1em}
+.sh-id{min-width:0}
+.sh-kicker{font-size:.8em;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.35em}
+.sh-title{font-family:var(--font-head);font-size:2.3em;line-height:1.02}
+.sh-sub{font-size:1em;margin-top:.4em;color:var(--muted);max-width:46em}
+.sh-legend{flex:none;display:flex;flex-direction:column;gap:.3em;align-items:flex-start;font-size:.8em;color:var(--muted)}
+.sh-legend .lg{display:flex;gap:.4em;align-items:center;white-space:nowrap}
+.sh-head.compact{align-items:baseline}
+.sh-head.compact .sh-title{font-size:1.35em}
+.sh-grid{flex:1 1 auto;min-height:0;column-count:var(--cols);column-gap:var(--cgap)}
+.sh-grid.laid{display:flex;column-count:auto;gap:var(--cgap)}
+.sh-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--sgap)}
+.sec{flex:none;break-inside:avoid;margin-bottom:var(--sgap);min-width:0}
+.laid .sec{margin-bottom:0}
+.sec-title{font-family:var(--font-head);font-size:1.12em;line-height:1.15;display:flex;gap:.5em;align-items:baseline}
+.sec-intro{font-size:.9em;color:var(--muted);margin-top:.25em}
+.sec-body{display:grid;grid-template-columns:fit-content(50%) minmax(0,1fr);column-gap:.75em;row-gap:.34em;align-items:baseline;margin-top:.55em}
+.row{display:contents}
+.row.stack,.row.para,.row.codeblk,.row.tbl{display:block;grid-column:1/-1}
+.row.note{display:flex;grid-column:1/-1}
+.row.kr .cell{align-self:center}
+.cell.k{justify-self:start;min-width:0}
+.cell.t{min-width:0}
+.row.stack .t{margin-top:.1em;padding-inline-start:.9em}
+code.term{font-family:var(--font-mono);font-size:.94em;font-weight:500;overflow-wrap:anywhere}
+.t code,.para code,.note code,.tbl code{font-family:var(--font-mono);font-size:.92em}
+.ks{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.22em}
+.kg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.16em .5em;direction:ltr}
+.step{display:inline-flex;gap:.17em;align-items:center}
+kbd.k{display:inline-block;min-width:1.5em;padding:.06em .36em .1em;text-align:center;line-height:1.22;font-family:var(--font-key);font-size:.9em;font-weight:600;
+  border-radius:.3em;border:.07em solid var(--key-bd);border-bottom-width:.17em;background:var(--key-bg);color:var(--key-ink);white-space:nowrap}
+kbd.k.w{min-width:0;font-size:.84em;padding:.1em .38em .12em}
+kbd.k.g{font-size:1.08em;line-height:1.1}
+.codeblk .code{white-space:pre-wrap;font-family:var(--font-mono);font-size:.92em;line-height:1.42;padding:.5em .65em;overflow-wrap:anywhere}
+.codeblk .cap{font-size:.88em;color:var(--muted);margin-top:.25em}
+.tbl table{width:100%;border-collapse:collapse;font-size:.94em}
+.tbl th,.tbl td{padding:.22em .4em;text-align:start;vertical-align:baseline;overflow-wrap:break-word}
+.nw{white-space:nowrap}
+.tbl caption{caption-side:bottom;text-align:start;font-size:.88em;color:var(--muted);padding-top:.3em}
+.note{display:flex;gap:.55em;align-items:baseline;padding:.45em .65em}
+.note .lbl{flex:none;font-size:.78em;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.note .msg{min-width:0}
+.para{color:var(--ink)}
+.sh-foot{flex:none;display:flex;justify-content:space-between;gap:1em;margin-top:.9em;padding-top:.5em;font-size:.8em;color:var(--muted)}
+.sh-foot .pg{flex:none;font-variant-numeric:tabular-nums}
+.pv{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pv-sheets{display:flex;gap:18px;align-items:flex-start}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#25282c}
+.pv figcaption span{color:#5d6168;font-weight:400}
+.fit-report{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9;max-width:min(560px,92vw);background:#7a1111;color:#fff;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.fit-report[hidden]{display:none}
+@media print{
+  html,body{width:var(--page-w);margin:0}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .fit-report{display:none}
+}
+
+.theme-pastel{--paper:#fbfaff;--ink:#2a2740;--muted:#6b6785;--accent:#6544bd;--fg:#6544bd;--bg:#e5dbfb;--rule:#ddd7f2;--key-bg:#ffffff;--key-ink:#2a2740;--key-bd:#6544bd;
+  --font-body:"Nunito","Nunito Sans","Avenir Next","Segoe UI","Noto Sans Arabic","Noto Sans JP",sans-serif;--font-head:"Caveat","Segoe Script","Bradley Hand",cursive;--font-mono:"DM Mono","SF Mono",Menlo,Consolas,monospace;--font-key:"Nunito","Nunito Sans","Avenir Next","Segoe UI","Noto Sans Arabic","Noto Sans JP",sans-serif,"Noto Sans Symbols 2","Apple Symbols","Segoe UI Symbol";line-height:1.38;
+  background-image:radial-gradient(circle,rgba(101,68,189,.2) .28mm,transparent .34mm);background-size:4.2mm 4.2mm}
+.theme-pastel .sec[data-c="0"]{--bg:#d3f3e3;--fg:#1b7a52}
+.theme-pastel .sec[data-c="1"]{--bg:#e5dbfb;--fg:#6544bd}
+.theme-pastel .sec[data-c="2"]{--bg:#d2e8fc;--fg:#1f64a3}
+.theme-pastel .sec[data-c="3"]{--bg:#fcd9e6;--fg:#b8336a}
+.theme-pastel .sec[data-c="4"]{--bg:#fff0ae;--fg:#876800}
+.theme-pastel .sec[data-c="5"]{--bg:#e3f3b5;--fg:#527408}
+.theme-pastel .sh-head{margin-bottom:1.2em}
+.theme-pastel .sh-kicker{font-weight:800;color:var(--fg);letter-spacing:.16em}
+.theme-pastel .sh-title{display:inline-block;font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-weight:700;font-size:3.4em;line-height:1;letter-spacing:0;color:#3b2a86;padding:0 .12em;background:linear-gradient(transparent 58%,#ffe36e 58%,#ffe36e 90%,transparent 90%)}
+.theme-pastel .sh-sub{font-weight:600}
+.theme-pastel .sec{background:#ffffff;border:.2em solid var(--bg);border-radius:.95em;padding:.55em .75em .8em;box-shadow:.22em .22em 0 var(--bg)}
+.theme-pastel .sec-title{font-weight:700;font-size:1.75em;line-height:1;color:var(--fg);align-items:center;gap:.4em}
+.theme-pastel .sec-no{font-family:"Nunito","Nunito Sans","Avenir Next","Segoe UI","Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:.42em;background:var(--fg);color:#fff;border-radius:50%;min-width:2.1em;height:2.1em;display:inline-flex;align-items:center;justify-content:center}
+.theme-pastel .sec-intro{font-weight:600}
+.theme-pastel .sec-body{margin-top:.5em;row-gap:.38em}
+.theme-pastel code.term{background:var(--bg);color:var(--fg);padding:.08em .5em;border-radius:.5em;font-weight:500}
+.theme-pastel .t{font-weight:600}
+.theme-pastel .t code,.theme-pastel .para code,.theme-pastel .note code{background:var(--bg);color:var(--fg);padding:0 .3em;border-radius:.3em}
+.theme-pastel kbd.k{border-radius:.45em;color:var(--fg);box-shadow:0 .08em 0 var(--bg);font-weight:800}
+.theme-pastel .kg.win kbd.k{background:var(--bg)}
+.theme-pastel .codeblk .code{background:#f6f3ff;border:.1em dashed var(--fg);border-radius:.6em;color:#2a2740}
+.theme-pastel .codeblk .cap{font-weight:600}
+.theme-pastel .tbl table{border-radius:.5em;overflow:hidden}
+.theme-pastel .tbl th{background:var(--bg);color:var(--fg);font-weight:800}
+.theme-pastel .tbl td{border-bottom:.06em solid var(--bg);font-weight:600}
+.theme-pastel .tbl td:first-child{color:var(--fg);font-weight:800}
+.theme-pastel .note{border-radius:.6em;margin-top:.1em}
+.theme-pastel .note.tip{background:#fff3b8;color:#4a3d00;transform:rotate(-.5deg)}
+.theme-pastel .note.tip .lbl{color:#876800}
+.theme-pastel .note.warn{background:#ffd7e4;color:#6d1235;transform:rotate(.4deg)}
+.theme-pastel .note.warn .lbl{color:#b8336a}
+.theme-pastel .sh-foot{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:1.25em;color:var(--fg)}
+
+</style>
+</head>
+<body>
+<div class="fit-report" role="status" hidden></div>
+<article class="sheet theme-pastel" data-side="1" data-cols="3" data-pt="8.600" data-floor="0.7674" style="--w:215.9mm;--h:279.4mm;--pad:10mm;--pt:8.6;--tf:1;--cols:3">
+<header class="sh-head"><div class="sh-id"><p class="sh-kicker" dir="auto">Spanish · Level A1 to A2</p><h1 class="sh-title" dir="auto">Verb endings</h1><p class="sh-sub" dir="auto">Take off -ar, -er or -ir. Add the ending that matches who is doing the action.</p></div></header>
+<div class="sh-grid">
+<section class="sec" data-c="0">
+<h2 class="sec-title"><span class="sec-no">01</span><span class="sec-name" dir="auto">Present tense</span></h2><p class="sec-intro" dir="auto">Stem + ending. Example verbs: hablar, comer, vivir.</p>
+<div class="sec-body"><div class="row tbl"><table><thead><tr><th dir="auto" class="nw">Who</th><th dir="auto" class="nw">-ar</th><th dir="auto" class="nw">-er</th><th dir="auto" class="nw">-ir</th></tr></thead><tbody><tr><td dir="auto" class="nw">yo</td><td dir="auto" class="nw">-o</td><td dir="auto" class="nw">-o</td><td dir="auto" class="nw">-o</td></tr><tr><td dir="auto" class="nw">tú</td><td dir="auto" class="nw">-as</td><td dir="auto" class="nw">-es</td><td dir="auto" class="nw">-es</td></tr><tr><td dir="auto">él, ella, usted</td><td dir="auto" class="nw">-a</td><td dir="auto" class="nw">-e</td><td dir="auto" class="nw">-e</td></tr><tr><td dir="auto" class="nw">nosotros</td><td dir="auto" class="nw">-amos</td><td dir="auto" class="nw">-emos</td><td dir="auto" class="nw">-imos</td></tr><tr><td dir="auto" class="nw">vosotros</td><td dir="auto" class="nw">-áis</td><td dir="auto" class="nw">-éis</td><td dir="auto" class="nw">-ís</td></tr><tr><td dir="auto">ellos, ustedes</td><td dir="auto" class="nw">-an</td><td dir="auto" class="nw">-en</td><td dir="auto" class="nw">-en</td></tr></tbody></table></div>
+<div class="row note tip"><span class="lbl" dir="auto">Tip</span><span class="msg" dir="auto">Only the <strong>nosotros</strong> and <strong>vosotros</strong> forms of -ir differ from -er. Learn those two first.</span></div></div>
+</section>
+<section class="sec" data-c="1">
+<h2 class="sec-title"><span class="sec-no">02</span><span class="sec-name" dir="auto">Past, finished (pretérito)</span></h2>
+<div class="sec-body"><div class="row tbl"><table><thead><tr><th dir="auto" class="nw">Who</th><th dir="auto" class="nw">-ar</th><th dir="auto" class="nw">-er / -ir</th></tr></thead><tbody><tr><td dir="auto" class="nw">yo</td><td dir="auto" class="nw">-é</td><td dir="auto" class="nw">-í</td></tr><tr><td dir="auto" class="nw">tú</td><td dir="auto" class="nw">-aste</td><td dir="auto" class="nw">-iste</td></tr><tr><td dir="auto" class="nw">él, ella</td><td dir="auto" class="nw">-ó</td><td dir="auto" class="nw">-ió</td></tr><tr><td dir="auto" class="nw">nosotros</td><td dir="auto" class="nw">-amos</td><td dir="auto" class="nw">-imos</td></tr><tr><td dir="auto" class="nw">ellos</td><td dir="auto" class="nw">-aron</td><td dir="auto" class="nw">-ieron</td></tr></tbody></table></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">hablé</code></div><div class="cell t" dir="auto">I spoke</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">comió</code></div><div class="cell t" dir="auto">she ate</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">vivieron</code></div><div class="cell t" dir="auto">they lived</div></div></div>
+</section>
+<section class="sec" data-c="2">
+<h2 class="sec-title"><span class="sec-no">03</span><span class="sec-name" dir="auto">Past, ongoing (imperfecto)</span></h2>
+<div class="sec-body"><div class="row"><div class="cell k"><code class="term nw" dir="auto">-aba</code></div><div class="cell t" dir="auto">-ar verbs: hablaba, I used to speak</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">-ía</code></div><div class="cell t" dir="auto">-er and -ir verbs: comía, I used to eat</div></div>
+<div class="row note tip"><span class="lbl" dir="auto">When</span><span class="msg" dir="auto">Use it for habits and scenes: <strong>Cuando era niña, vivía aquí.</strong></span></div>
+<p class="row para" dir="auto">Only three verbs are irregular here: <code>ser</code>, <code>ir</code> and <code>ver</code>.</p></div>
+</section>
+<section class="sec" data-c="3">
+<h2 class="sec-title"><span class="sec-no">04</span><span class="sec-name" dir="auto">Future</span></h2><p class="sec-intro" dir="auto">Take the whole verb. Add the ending.</p>
+<div class="sec-body"><div class="row"><div class="cell k"><code class="term nw" dir="auto">-é  -ás  -á</code></div><div class="cell t" dir="auto">yo, tú, él</div></div>
+<div class="row stack"><div class="cell k"><code class="term" dir="auto">-emos  -éis  -án</code></div><div class="cell t" dir="auto">nosotros, vosotros, ellos</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">hablaré</code></div><div class="cell t" dir="auto">I will speak</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">viviremos</code></div><div class="cell t" dir="auto">we will live</div></div></div>
+</section>
+<section class="sec" data-c="4">
+<h2 class="sec-title"><span class="sec-no">05</span><span class="sec-name" dir="auto">Ser or estar?</span></h2>
+<div class="sec-body"><div class="row"><div class="cell k"><code class="term nw" dir="auto">ser</code></div><div class="cell t" dir="auto">what something <strong>is</strong>: identity, job, origin, time</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">estar</code></div><div class="cell t" dir="auto">how or where something <strong>is</strong>: mood, place, a state that changes</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">Es alto.</code></div><div class="cell t" dir="auto">He is tall.</div></div>
+<div class="row stack"><div class="cell k"><code class="term" dir="auto">Está cansado.</code></div><div class="cell t" dir="auto">He is tired.</div></div></div>
+</section>
+<section class="sec" data-c="5">
+<h2 class="sec-title"><span class="sec-no">06</span><span class="sec-name" dir="auto">Irregular, present</span></h2>
+<div class="sec-body"><div class="row"><div class="cell k"><code class="term nw" dir="auto">ir</code></div><div class="cell t" dir="auto">voy, vas, va, vamos, vais, van</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">tener</code></div><div class="cell t" dir="auto">tengo, tienes, tiene, tenemos, tenéis, tienen</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">hacer</code></div><div class="cell t" dir="auto">hago, haces, hace, hacemos, hacéis, hacen</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">ser</code></div><div class="cell t" dir="auto">soy, eres, es, somos, sois, son</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">estar</code></div><div class="cell t" dir="auto">estoy, estás, está, estamos, estáis, están</div></div></div>
+</section>
+<section class="sec" data-c="0">
+<h2 class="sec-title"><span class="sec-no">07</span><span class="sec-name" dir="auto">Stem changes</span></h2><p class="sec-intro" dir="auto">The vowel changes in every form except nosotros and vosotros.</p>
+<div class="sec-body"><div class="row"><div class="cell k"><code class="term nw" dir="auto">e → ie</code></div><div class="cell t" dir="auto">querer: quiero, queremos</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">o → ue</code></div><div class="cell t" dir="auto">poder: puedo, podemos</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">e → i</code></div><div class="cell t" dir="auto">pedir: pido, pedimos</div></div>
+<div class="row note warn"><span class="lbl" dir="auto">Watch</span><span class="msg" dir="auto">Do not change the stem in the <strong>nosotros</strong> form. It is <code>queremos</code>, never <code>quieremos</code>.</span></div></div>
+</section>
+<section class="sec" data-c="1">
+<h2 class="sec-title"><span class="sec-no">08</span><span class="sec-name" dir="auto">Commands (tú)</span></h2>
+<div class="sec-body"><div class="row"><div class="cell k"><code class="term nw" dir="auto">habla</code></div><div class="cell t" dir="auto">speak (like the él form)</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">come</code></div><div class="cell t" dir="auto">eat</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">no hables</code></div><div class="cell t" dir="auto">do not speak (the other vowel)</div></div>
+<div class="row"><div class="cell k"><code class="term nw" dir="auto">no comas</code></div><div class="cell t" dir="auto">do not eat</div></div></div>
+</section>
+</div>
+<footer class="sh-foot"><span dir="auto">Check a verb in a dictionary when in doubt. A study aid, not a full grammar.</span></footer>
+</article>
+<script>(function(){
+var MAX=1.3;
+function q(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function sum(a){return a.reduce(function(x,y){return x+y;},0);}
+function size(g,h,gap){return sum(g.map(function(i){return h[i];}))+gap*Math.max(0,g.length-1);}
+function packed(h,n,gap,H){
+  var m=h.length;
+  function pack(cap){var g=[[]],cur=0;
+    for(var i=0;i<m;i++){var last=g[g.length-1];var add=(last.length?gap:0)+h[i];
+      if(last.length&&g.length<n&&(cur+add>cap||m-i<=n-g.length)){g.push([]);cur=0;add=h[i];last=g[g.length-1];}
+      last.push(i);cur+=add;}
+    return g;}
+  var lo=Math.max.apply(null,h),hi=sum(h)+gap*m;
+  for(var t=0;t<30;t++){var mid=(lo+hi)/2;var g=pack(mid);var over=false;
+    for(var k=0;k<g.length;k++){if(size(g[k],h,gap)>mid+0.01)over=true;}
+    if(over)lo=mid;else hi=mid;}
+  var a=pack(hi);
+  var ch=[],b=[];for(var c=0;c<n;c++){ch.push(0);b.push([]);}
+  for(var j=0;j<m;j++){var s=0;for(var c2=1;c2<n;c2++){if(ch[c2]<ch[s])s=c2;}ch[s]+=(b[s].length?gap:0)+h[j];b[s].push(j);}
+  var d=balanced(h,n,gap,Math.max(hi+0.5,Math.min(hi*1.04,H)));
+  if(d)a=d;
+  var order=h.map(function(_,i){return i;}).sort(function(x,y){return h[y]-h[x]||x-y;});
+  var lh=[],c3=[];for(var c3i=0;c3i<n;c3i++){lh.push(0);c3.push([]);}
+  order.forEach(function(j3){var s3=0;for(var q3=1;q3<n;q3++){if(lh[q3]<lh[s3])s3=q3;}lh[s3]+=(c3[s3].length?gap:0)+h[j3];c3[s3].push(j3);});
+  c3.forEach(function(g){g.sort(function(x,y){return x-y;});});
+  function worst(g){return Math.max.apply(null,g.map(function(x){return size(x,h,gap);}));}
+  var cands=[a,b,c3],mx=cands.map(worst),best=Math.min.apply(null,mx),pick=a,low=1e30;
+  if(mx[0]<=best*1.08)return a;
+  cands.forEach(function(g,i){
+    if(mx[i]>best*1.03)return;
+    var rag=sum(g.map(function(x){var d=mx[i]-size(x,h,gap);return d*d;}));
+    if(rag<low){low=rag;pick=g;}
+  });
+  return pick;
+}
+function balanced(h,n,gap,cap){
+  var m=h.length,k=Math.min(n,m),INF=1e18,pre=[0],i,j,s;
+  for(i=0;i<m;i++)pre.push(pre[i]+h[i]);
+  function sz(a,b){return pre[b]-pre[a]+gap*(b-a-1);}
+  var dp=[],from=[];
+  for(j=0;j<=k;j++){dp.push([]);from.push([]);for(i=0;i<=m;i++){dp[j].push(INF);from[j].push(-1);}}
+  dp[0][0]=0;
+  for(j=1;j<=k;j++)for(i=j;i<=m;i++)for(s=j-1;s<i;s++){
+    if(dp[j-1][s]>=INF)continue;
+    var w=sz(s,i);if(w>cap)continue;
+    var v=dp[j-1][s]+w*w;if(v<dp[j][i]){dp[j][i]=v;from[j][i]=s;}
+  }
+  if(dp[k][m]>=INF)return null;
+  var g=[],e=m;
+  for(j=k;j>=1;j--){var st=from[j][e],grp=[];for(var x=st;x<e;x++)grp.push(x);g.unshift(grp);e=st;}
+  return g;
+}
+function place(sh,scale){
+  sh.style.setProperty('--scale',String(scale));
+  var grid=sh.querySelector('.sh-grid');
+  if(!sh._s)sh._s=q('.sec',sh);
+  var all=sh._s;
+  var n=Math.max(1,Math.min(+sh.getAttribute('data-cols')||1,all.length));
+  grid.classList.add('laid');
+  while(grid.firstChild)grid.removeChild(grid.firstChild);
+  var cols=[];for(var i=0;i<n;i++){var c=document.createElement('div');c.className='sh-col';grid.appendChild(c);cols.push(c);}
+  all.forEach(function(s){cols[0].appendChild(s);});
+  var gap=parseFloat(getComputedStyle(cols[0]).rowGap)||0;
+  var h=all.map(function(s){return s.getBoundingClientRect().height;});
+  var H=grid.clientHeight,ok=true;
+  var groups=packed(h,n,gap,H);
+  groups.forEach(function(g,gi){g.forEach(function(k){cols[gi].appendChild(all[k]);});});
+  cols.forEach(function(c){if(c.scrollHeight>H+1)ok=false;});
+  sh._cols=cols;
+  return ok;
+}
+function solve(sh){
+  var f=+sh.getAttribute('data-floor');
+  if(place(sh,MAX))return {s:MAX,ok:true};
+  if(!place(sh,f))return {s:f,ok:false};
+  var lo=f,hi=MAX;
+  for(var i=0;i<10;i++){var m=(lo+hi)/2;if(place(sh,m))lo=m;else hi=m;}
+  return {s:lo,ok:true};
+}
+function relax(sh){
+  var H=sh.querySelector('.sh-grid').clientHeight;
+  sh._cols.forEach(function(c){
+    var a=c.firstElementChild,z=c.lastElementChild;
+    if(!a){return;}
+    var used=z.getBoundingClientRect().bottom-a.getBoundingClientRect().top;
+    var gaps=Math.max(1,c.children.length-1),em=parseFloat(getComputedStyle(c).fontSize);
+    c.style.justifyContent=((H-used)/gaps<=em*1.6)?'space-between':'flex-start';
+  });
+}
+function fit(){
+  var sheets=q('.sheet');
+  var res=sheets.map(solve);
+  var f=+sheets[0].getAttribute('data-floor');
+  var s=Math.max(f,Math.floor(Math.min.apply(null,res.map(function(r){return r.s;}))*1000)/1000);
+  function settle(){return sheets.map(function(sh){return place(sh,s);}).every(Boolean);}
+  var ok=settle();
+  while(!ok&&s>f){s=Math.max(f,Math.floor((s-0.012)*1000)/1000);ok=settle();}
+  sheets.forEach(relax);
+  var pt=0;
+  sheets.forEach(function(sh){pt=+sh.getAttribute('data-pt')*s;sh.setAttribute('data-scale',String(s));sh.setAttribute('data-size',pt.toFixed(2));});
+  document.documentElement.setAttribute('data-fit',ok?'ok':'overflow');
+  var rep=document.querySelector('.fit-report');
+  if(rep){if(ok){rep.hidden=true;}else{rep.textContent='This sheet does not fit at its smallest readable size ('+pt.toFixed(1)+' pt). Cut some rows, add a column, use "sides": 2 or pick a larger paper.';rep.hidden=false;}}
+}
+fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+addEventListener('load',fit);addEventListener('beforeprint',fit);
+})();</script>
+</body>
+</html>
