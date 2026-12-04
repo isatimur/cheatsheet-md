@@ -8,7 +8,7 @@ import { validate, LIMITS, SECTION_LIMITS, ITEM_LIMITS, TABLE_LIMITS, REQUIRED, 
 import { renderSheet, renderPreview } from '../skills/cheatsheet-md/scripts/lib/render.mjs';
 import { esc, inline, textDir, langDir } from '../skills/cheatsheet-md/scripts/lib/text.mjs';
 import { keysHtml, keysDiffer, parseKeys } from '../skills/cheatsheet-md/scripts/lib/keys.mjs';
-import { PAPERS, PAPER_IDS, ORIENTATIONS, pageSize, defaultColumns } from '../skills/cheatsheet-md/scripts/lib/papers.mjs';
+import { PAPERS, PAPER_IDS, MIN_BODY_PT, ORIENTATIONS, pageSize, defaultColumns } from '../skills/cheatsheet-md/scripts/lib/papers.mjs';
 import { THEMES, THEME_IDS, PREVIEW_THEMES } from '../skills/cheatsheet-md/scripts/themes/index.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +28,7 @@ test('the examples use every theme, every paper and both orientations somewhere'
   assert.ok(docs.some((d) => d.paper === 'pocket'));
   assert.ok(docs.some((d) => d.paper === 'letter'));
   assert.ok(docs.some((d) => d.orientation === 'landscape'));
-  assert.ok(docs.some((d) => d.sides === 2));
+  assert.ok(docs.some((d) => d.sides > 1));
 });
 
 test('validate: required fields, unknown fields, enums, numbers', () => {
@@ -45,7 +45,9 @@ test('validate: required fields, unknown fields, enums, numbers', () => {
   assert.match(validate({ ...base, lang: 'english!' }).errors.join(), /"lang"/);
   assert.match(validate({ ...base, columns: 5 }).errors.join(), /"columns" must be a whole number from 2 to 4/);
   assert.match(validate({ ...base, columns: 2.5 }).errors.join(), /"columns"/);
-  assert.match(validate({ ...base, sides: 3 }).errors.join(), /"sides" must be 1 or 2/);
+  assert.match(validate({ ...base, sides: 5 }).errors.join(), /"sides" must be 1, 2, 3 or 4/);
+  assert.match(validate({ ...two, sides: 3 }).errors.join(), /"sides": 3 needs at least 3 sections/);
+  assert.deepEqual(validate({ ...two, sides: 2 }).errors, []);
   assert.match(validate({ ...base, sides: 2 }).errors.join(), /at least two sections/);
   assert.deepEqual(validate({ ...two, sides: 2 }).errors, []);
   assert.match(validate({ ...base, footer: 5 }).errors.join(), /"footer" must be text/);
@@ -152,7 +154,9 @@ test('papers: sizes, orientation and default columns', () => {
   assert.equal(defaultColumns('a4'), 3);
   assert.equal(defaultColumns('a4', 'landscape'), 4);
   assert.equal(defaultColumns('pocket'), 2);
-  for (const p of Object.values(PAPERS)) assert.ok(p.floor < p.pt && p.floor >= 5.5, 'the floor stays readable');
+  for (const p of Object.values(PAPERS)) assert.ok(p.floor < p.pt && p.floor >= 7, 'no body text prints below 7 pt');
+  assert.equal(MIN_BODY_PT, 7);
+  for (const t of Object.values(THEMES)) for (const p of Object.values(PAPERS)) assert.ok(p.pt * t.tf >= 6.9, `${t.id} starts near or above 7 pt`);
 });
 
 test('render: one sheet, the right page size, theme CSS, fit script', () => {
@@ -215,6 +219,17 @@ test('render: every kind of row', () => {
   }
   assert.doesNotMatch(renderSheet({ ...doc, platform: 'mac' }), /class="sh-legend"/);
   assert.doesNotMatch(renderSheet({ ...doc, sections: [{ title: 'S', items: [{ keys: 'F5', text: 'x' }] }] }), /class="sh-legend"/);
+});
+
+test('render: three or four sides split the sections into balanced runs', () => {
+  const sec = (n, rows) => ({ title: `S${n}`, items: Array.from({ length: rows }, (_, i) => ({ term: `t${i}`, text: 'a short line of text' })) });
+  const doc = { title: 'T', sections: [sec(1, 6), sec(2, 6), sec(3, 6), sec(4, 6), sec(5, 6), sec(6, 6)] };
+  const three = renderSheet({ ...doc, sides: 3 });
+  assert.equal((three.match(/<article class="sheet /g) || []).length, 3);
+  assert.match(three, /<span class="pg">3 \/ 3<\/span>/);
+  assert.equal((three.match(/<section class="sec"/g) || []).length, 6, 'every section lands on a side');
+  for (const side of three.split('<article ').slice(1)) assert.equal((side.match(/<section class="sec"/g) || []).length, 2, 'equal sections, equal sides');
+  assert.equal((renderSheet(doc, { sides: 4 }).match(/<article/g) || []).length, 4);
 });
 
 test('render: two sides make two sheets, each with sections', () => {

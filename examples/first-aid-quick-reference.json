@@ -2,12 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/isatimur/cheatsheet-md/main/schema/cheatsheet-md.schema.json",
   "kicker": "Illustrative example",
   "title": "First aid quick reference",
-  "subtitle": "A sample of how a two-sided card can look. Not medical advice: learn first aid from a certified course.",
+  "subtitle": "A sample of how a four-page pocket card can look. Not medical advice: learn first aid from a certified course.",
   "theme": "printsaver",
   "paper": "pocket",
   "orientation": "portrait",
   "columns": 2,
-  "sides": 2,
+  "sides": 4,
   "sections": [
     {
       "title": "First, always",

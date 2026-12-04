@@ -94,7 +94,7 @@ test('usage errors exit 2', () => {
   assert.equal(run(['render', example, '--paper']).status, 2);
   assert.equal(run(['render', example, '--orientation', 'tilted']).status, 2);
   assert.equal(run(['render', example, '--columns', '9']).status, 2);
-  assert.equal(run(['render', example, '--sides', '3']).status, 2);
+  assert.equal(run(['render', example, '--sides', '5']).status, 2);
   assert.equal(run(['render', example, '--platform', 'linux']).status, 2);
   assert.equal(run(['preview', example, '--themes', 'neon']).status, 2);
   assert.equal(run(['pdf']).status, 2);

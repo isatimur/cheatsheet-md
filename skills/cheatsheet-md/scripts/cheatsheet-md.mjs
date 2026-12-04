@@ -28,7 +28,7 @@ Options (they override the JSON file):
   --paper <id>          ${PAPER_IDS.join(', ')} (default ${DEFAULT_PAPER})
   --orientation <o>     ${ORIENTATIONS.join(' or ')}
   --columns <2-4>       Columns of sections. Default: 3 portrait, 4 landscape (pocket: 2 and 3).
-  --sides <1|2>         One page, or a front and a back.
+  --sides <1-4>         One page, a front and a back, or up to four pages.
   --platform <p>        mac, win or both. Which keyboard caps to draw.
   --no-webfonts         Do not link Google Fonts; use local fonts only.
 
@@ -101,7 +101,7 @@ function layoutOptions(args) {
   const columns = args.columns === undefined ? undefined : Number(args.columns);
   if (columns !== undefined && !(Number.isInteger(columns) && columns >= 2 && columns <= 4)) throw new UsageError('--columns needs a whole number from 2 to 4');
   const sides = args.sides === undefined ? undefined : Number(args.sides);
-  if (sides !== undefined && sides !== 1 && sides !== 2) throw new UsageError('--sides needs 1 or 2');
+  if (sides !== undefined && ![1, 2, 3, 4].includes(sides)) throw new UsageError('--sides needs 1, 2, 3 or 4');
   return {
     paper: option(args.paper, PAPER_IDS, 'paper'),
     orientation: option(args.orientation, ORIENTATIONS, 'orientation'),
@@ -155,7 +155,7 @@ export async function run(argv = process.argv.slice(2)) {
       const { pages, fit, size } = await htmlToPdf(file, out);
       process.stdout.write(`wrote ${out}: ${pages} page${pages === 1 ? '' : 's'}, body text ${size} pt\n`);
       if (fit !== 'ok') {
-        throw new Error(`the text does not fit at its smallest readable size (${size} pt). Cut some rows, add a column, use --sides 2, or pick a larger paper.`);
+        throw new Error(`the text does not fit at its smallest readable size (${size} pt). Cut some rows, add a column, add a side (--sides 2 to 4), or pick a larger paper.`);
       }
       return;
     }

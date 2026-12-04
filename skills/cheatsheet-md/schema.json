@@ -23,7 +23,7 @@
     "paper": { "enum": ["a4", "letter", "pocket"], "default": "a4", "description": "A4, US Letter, or a 4 x 6 in pocket card." },
     "orientation": { "enum": ["portrait", "landscape"], "default": "portrait" },
     "columns": { "type": "integer", "minimum": 2, "maximum": 4, "description": "Default: 3 portrait, 4 landscape (pocket: 2 and 3)." },
-    "sides": { "enum": [1, 2], "default": 1, "description": "1 for one page, 2 for a front and a back." },
+    "sides": { "enum": [1, 2, 3, 4], "default": 1, "description": "Pages to split the sections across: 1 for one page, 2 for a front and a back, up to 4." },
     "platform": { "enum": ["both", "mac", "win"], "default": "both", "description": "Which keyboard caps to draw." },
     "lang": {
       "type": "string",

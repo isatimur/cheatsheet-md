@@ -90,7 +90,7 @@ kbd.k.g{font-size:1.08em;line-height:1.1}
 .theme-terminal .sh-title::after{content:"\2588";color:var(--accent);margin-inline-start:.2em;font-size:.72em}
 .theme-terminal .sh-sub{color:var(--muted)}
 .theme-terminal .sec{border:.08em solid var(--rule);border-radius:.45em;background:#0d1816;overflow:hidden}
-.theme-terminal .sec-title{padding:.42em .75em;background:#13221f;border-bottom:.08em solid var(--rule);color:var(--accent);font-weight:700;font-size:1em}
+.theme-terminal .sec-title{padding:.3em .75em;background:#13221f;border-bottom:.08em solid var(--rule);color:var(--accent);font-weight:700;font-size:1em}
 .theme-terminal .sec-no{color:var(--muted);font-weight:400;font-size:.85em}
 .theme-terminal .sec-name::before{content:"## ";color:var(--muted);font-weight:400}
 .theme-terminal .sec-intro{padding:.5em .75em 0;margin-top:0}
@@ -118,7 +118,7 @@ kbd.k.g{font-size:1.08em;line-height:1.1}
 </head>
 <body>
 <div class="fit-report" role="status" hidden></div>
-<article class="sheet theme-terminal" data-side="1" data-cols="4" data-pt="7.998" data-floor="0.8252" style="--w:297mm;--h:210mm;--pad:10mm;--pt:8.6;--tf:0.93;--cols:4">
+<article class="sheet theme-terminal" data-side="1" data-cols="4" data-pt="7.998" data-floor="0.8752" style="--w:297mm;--h:210mm;--pad:10mm;--pt:8.6;--tf:0.93;--cols:4">
 <header class="sh-head"><div class="sh-id"><p class="sh-kicker" dir="auto">Version control</p><h1 class="sh-title" dir="auto">Git basics</h1><p class="sh-sub" dir="auto">The commands you use every day, grouped by what you want to do.</p></div></header>
 <div class="sh-grid">
 <section class="sec" data-c="0">
@@ -284,7 +284,7 @@ function fit(){
   sheets.forEach(function(sh){pt=+sh.getAttribute('data-pt')*s;sh.setAttribute('data-scale',String(s));sh.setAttribute('data-size',pt.toFixed(2));});
   document.documentElement.setAttribute('data-fit',ok?'ok':'overflow');
   var rep=document.querySelector('.fit-report');
-  if(rep){if(ok){rep.hidden=true;}else{rep.textContent='This sheet does not fit at its smallest readable size ('+pt.toFixed(1)+' pt). Cut some rows, add a column, use "sides": 2 or pick a larger paper.';rep.hidden=false;}}
+  if(rep){if(ok){rep.hidden=true;}else{rep.textContent='This sheet does not fit at its smallest readable size ('+pt.toFixed(1)+' pt). Cut some rows, add a column, add a side ("sides": 2 to 4) or pick a larger paper.';rep.hidden=false;}}
 }
 fit();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);

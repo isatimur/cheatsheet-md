@@ -125,14 +125,14 @@ export function validate(doc) {
   if (doc.columns !== undefined && !(Number.isInteger(doc.columns) && doc.columns >= 2 && doc.columns <= 4)) {
     errors.push('"columns" must be a whole number from 2 to 4');
   }
-  if (doc.sides !== undefined && doc.sides !== 1 && doc.sides !== 2) errors.push('"sides" must be 1 or 2');
+  if (doc.sides !== undefined && ![1, 2, 3, 4].includes(doc.sides)) errors.push('"sides" must be 1, 2, 3 or 4');
 
   if (!Array.isArray(doc.sections) || doc.sections.length === 0) {
     errors.push('"sections" is required and must be a list with at least one section');
     return { errors, warnings };
   }
   if (doc.sections.length > MAX_SECTIONS) errors.push(`"sections" has ${doc.sections.length} sections; the limit is ${MAX_SECTIONS}`);
-  if (doc.sides === 2 && doc.sections.length < 2) errors.push('"sides": 2 needs at least two sections, one for each side');
+  if (doc.sides > 1 && doc.sections.length < doc.sides) errors.push(`"sides": ${doc.sides} needs at least ${doc.sides === 2 ? 'two' : doc.sides} sections, one for each side`);
   let items = 0;
   doc.sections.forEach((sec, i) => {
     const where = `section ${i + 1}`;
@@ -147,9 +147,9 @@ export function validate(doc) {
     sec.items.forEach((item, j) => checkItem(errors, `${where}, item ${j + 1}`, item));
     items += sec.items.length;
   });
-  const perSide = items / (doc.sides === 2 ? 2 : 1);
+  const perSide = items / (doc.sides || 1);
   if (perSide > BUSY) {
-    warnings.push(`about ${Math.round(perSide)} rows per page; the text may shrink below a readable size. Cut rows, use "sides": 2 or a larger paper.`);
+    warnings.push(`about ${Math.round(perSide)} rows per page; the text may shrink below a readable size. Cut rows, add a side ("sides": 2 to 4) or use a larger paper.`);
   }
   return { errors, warnings };
 }
