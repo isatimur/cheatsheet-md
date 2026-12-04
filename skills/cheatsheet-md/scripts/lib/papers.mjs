@@ -1,11 +1,15 @@
 // Paper sizes in millimetres, portrait. Each paper also fixes the body size
 // (pt) and the smallest size the fit script may shrink to (floor, pt), plus
 // the default column count for portrait and landscape.
+// No body text prints below MIN_BODY_PT on any paper or theme. A sheet that
+// cannot fit at that size says so; split it across more sides or cut rows.
+
+export const MIN_BODY_PT = 7;
 
 export const PAPERS = {
-  a4: { w: 210, h: 297, label: 'A4', pad: 10, pt: 8.6, floor: 6.6, cols: [3, 4] },
-  letter: { w: 215.9, h: 279.4, label: 'US Letter', pad: 10, pt: 8.6, floor: 6.6, cols: [3, 4] },
-  pocket: { w: 101.6, h: 152.4, label: 'Pocket card (4 x 6 in)', pad: 5, pt: 6.7, floor: 5.6, cols: [2, 3] },
+  a4: { w: 210, h: 297, label: 'A4', pad: 10, pt: 8.6, floor: MIN_BODY_PT, cols: [3, 4] },
+  letter: { w: 215.9, h: 279.4, label: 'US Letter', pad: 10, pt: 8.6, floor: MIN_BODY_PT, cols: [3, 4] },
+  pocket: { w: 101.6, h: 152.4, label: 'Pocket card (4 x 6 in)', pad: 5, pt: 7.6, floor: MIN_BODY_PT, cols: [2, 3] },
 };
 export const PAPER_IDS = Object.keys(PAPERS);
 export const DEFAULT_PAPER = 'a4';

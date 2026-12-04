@@ -20,6 +20,8 @@ mkdirSync(outDir, { recursive: true });
 
 // The shortest column must hold at least this share of the tallest column's content.
 const MIN_BALANCE = 0.4;
+// No body text may print below this size (pt), on any paper or theme.
+const MIN_BODY_PT = 7;
 const OTHER = { a4: 'letter', letter: 'a4' };
 
 const examples = readdirSync(path.join(root, 'examples')).filter((f) => f.endsWith('.json')).sort();
@@ -58,10 +60,10 @@ for (const file of examples) {
       await page.emulateMedia({ media: 'screen' });
       const pages = countPdfPages(pdf);
       const floor = PAPERS[paper].floor;
-      const ok = pages === expected && info.fit === 'ok' && info.size >= floor - 0.05 && info.balance >= MIN_BALANCE;
+      const ok = pages === expected && info.fit === 'ok' && info.size >= Math.max(floor, MIN_BODY_PT) - 0.05 && info.balance >= MIN_BALANCE;
       total++;
       if (!ok) failures++;
-      console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${pages}/${expected} page${expected === 1 ? '' : 's'}, fit=${info.fit}, text ${info.size} pt (floor ${floor}), balance ${info.balance.toFixed(2)}`);
+      console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${pages}/${expected} page${expected === 1 ? '' : 's'}, fit=${info.fit}, text ${info.size} pt (min ${Math.max(floor, MIN_BODY_PT)}), balance ${info.balance.toFixed(2)}`);
     }
   }
 }

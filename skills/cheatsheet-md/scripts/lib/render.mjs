@@ -180,7 +180,7 @@ function fit(){
   sheets.forEach(function(sh){pt=+sh.getAttribute('data-pt')*s;sh.setAttribute('data-scale',String(s));sh.setAttribute('data-size',pt.toFixed(2));});
   document.documentElement.setAttribute('data-fit',ok?'ok':'overflow');
   var rep=document.querySelector('.fit-report');
-  if(rep){if(ok){rep.hidden=true;}else{rep.textContent='This sheet does not fit at its smallest readable size ('+pt.toFixed(1)+' pt). Cut some rows, add a column, use "sides": 2 or pick a larger paper.';rep.hidden=false;}}
+  if(rep){if(ok){rep.hidden=true;}else{rep.textContent='This sheet does not fit at its smallest readable size ('+pt.toFixed(1)+' pt). Cut some rows, add a column, add a side ("sides": 2 to 4) or pick a larger paper.';rep.hidden=false;}}
 }
 fit();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
@@ -209,31 +209,44 @@ function fontLink(themes) {
 const len = (s) => [...String(s ?? '')].length;
 
 /** A rough height for one item, in text lines. Used to split a two-sided sheet. */
-function itemWeight(item) {
+function itemWeight(item, wrap = 1) {
   if (item.table) return 1.4 + (item.table.rows?.length || 0) + (item.table.head ? 1 : 0);
-  if (item.code !== undefined) return 1 + String(item.code).split('\n').length + len(item.text) / 50;
+  if (item.code !== undefined) return 1 + String(item.code).split('\n').length + (len(item.text) * wrap) / 50;
   const body = item.tip ?? item.warning ?? item.text ?? '';
-  return 1 + len(body) / 40;
+  return 1 + (len(body) * wrap) / 40;
 }
 
-const sectionWeight = (sec) => 2.2 + (sec.intro ? 1 : 0) + sec.items.reduce((a, it) => a + itemWeight(it), 0);
+// wrap > 1 for themes whose type runs wide (monospace), so their text wraps onto more lines.
+const sectionWeight = (sec, wrap = 1) => 2.2 + (sec.intro ? 1 : 0) + sec.items.reduce((a, it) => a + itemWeight(it, wrap), 0);
 
-/** Split the sections into two runs of about the same weight. */
-function splitSides(sections) {
-  const w = sections.map(sectionWeight);
-  const total = w.reduce((a, b) => a + b, 0);
-  let best = 1;
-  let bestGap = Infinity;
-  let run = 0;
-  for (let k = 1; k < sections.length; k++) {
-    run += w[k - 1];
-    const gap = Math.abs(run - total / 2);
-    if (gap < bestGap) {
-      bestGap = gap;
-      best = k;
+/** Split the sections into runs, one per side, so the heaviest side is as light as it can be. */
+function splitSides(sections, sides = 2, wrap = 1) {
+  const w = sections.map((s) => sectionWeight(s, wrap));
+  const m = w.length;
+  const n = Math.max(1, Math.min(sides, m));
+  const pre = [0];
+  w.forEach((x) => pre.push(pre[pre.length - 1] + x));
+  // best[k][i]: the smallest possible weight of the heaviest side when the first i sections go on k sides.
+  const best = Array.from({ length: n + 1 }, () => Array(m + 1).fill(Infinity));
+  const cut = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+  best[0][0] = 0;
+  for (let k = 1; k <= n; k++) {
+    for (let i = k; i <= m; i++) {
+      for (let j = k - 1; j < i; j++) {
+        const v = Math.max(best[k - 1][j], pre[i] - pre[j]);
+        if (v < best[k][i]) {
+          best[k][i] = v;
+          cut[k][i] = j;
+        }
+      }
     }
   }
-  return [sections.slice(0, best), sections.slice(best)];
+  const groups = [];
+  for (let k = n, i = m; k > 0; k--) {
+    groups.unshift(sections.slice(cut[k][i], i));
+    i = cut[k][i];
+  }
+  return groups;
 }
 
 function rowHtml(item, platform) {
@@ -286,7 +299,7 @@ function sheets(doc, theme, o) {
   const paper = PAPERS[o.paper];
   const { w, h } = pageSize(o.paper, o.orientation);
   const cols = o.columns || defaultColumns(o.paper, o.orientation);
-  const groups = o.sides === 2 && doc.sections.length > 1 ? splitSides(doc.sections) : [doc.sections];
+  const groups = o.sides > 1 && doc.sections.length > 1 ? splitSides(doc.sections, o.sides, theme.wrap) : [doc.sections];
   let offset = 0;
   return groups
     .map((group, side) => {

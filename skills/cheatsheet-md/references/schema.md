@@ -13,7 +13,7 @@ One sheet is one JSON object. The JSON Schema is in [../schema.json](../schema.j
 | `paper` | no | `a4`, `letter`, `pocket` | | Default `a4`. Pocket is 4 x 6 in. |
 | `orientation` | no | `portrait`, `landscape` | | Default `portrait`. |
 | `columns` | no | 2, 3 or 4 | | Default 3 portrait, 4 landscape (pocket: 2 and 3). |
-| `sides` | no | 1 or 2 | | Default 1. With 2, the sections split across front and back. |
+| `sides` | no | 1 to 4 | | Default 1. With 2 or more, the sections split across that many pages, balanced by length. Body text never prints below 7 pt: when a sheet does not fit at 7 pt, add a side or cut rows. |
 | `platform` | no | `both`, `mac`, `win` | | Which key caps to draw. Default `both`. |
 | `lang` | no | language tag | | Default `en`. `ar`, `he`, `fa` and `ur` set the page right to left. |
 

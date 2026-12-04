@@ -7,6 +7,7 @@ export default {
   id: 'terminal',
   label: 'Terminal dark',
   tf: 0.93, // text size factor: monospace type runs wide, so it sets a little smaller
+  wrap: 1.5, // monospace text wraps onto more lines; the side splitter weighs it that way
   mood: 'A dark shell window. Monospace type, green prompt, amber commands, one pane per section.',
   fonts: ['JetBrains+Mono:wght@400;500;700;800', 'Noto+Sans+Symbols+2'],
   css: `
@@ -24,7 +25,7 @@ export default {
 .theme-terminal .sh-title::after{content:"\\2588";color:var(--accent);margin-inline-start:.2em;font-size:.72em}
 .theme-terminal .sh-sub{color:var(--muted)}
 .theme-terminal .sec{border:.08em solid var(--rule);border-radius:.45em;background:#0d1816;overflow:hidden}
-.theme-terminal .sec-title{padding:.42em .75em;background:#13221f;border-bottom:.08em solid var(--rule);color:var(--accent);font-weight:700;font-size:1em}
+.theme-terminal .sec-title{padding:.3em .75em;background:#13221f;border-bottom:.08em solid var(--rule);color:var(--accent);font-weight:700;font-size:1em}
 .theme-terminal .sec-no{color:var(--muted);font-weight:400;font-size:.85em}
 .theme-terminal .sec-name::before{content:"## ";color:var(--muted);font-weight:400}
 .theme-terminal .sec-intro{padding:.5em .75em 0;margin-top:0}
